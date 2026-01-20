@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng hợp khóa học - Ulearn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/style_khoahoc.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo"><i class="fa-solid fa-shapes"></i> Ulearn</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="course.html" class="active">Khóa học</a></li>
+                <li><a href="#">Luyện đề</a></li>
+            </ul>
+        </nav>
+
+        <!-- KHU VỰC TÀI KHOẢN -->
+        <div class="header-actions">
+            
+            <!-- 1. CHƯA ĐĂNG NHẬP (Hiện nút Login) -->
+            <div class="auth-buttons" id="guest-panel">
+                <a href="login.html" class="btn-login" style="font-weight: 700; color: #0065F2;">Đăng nhập</a>
+            </div>
+
+            <!-- 2. ĐÃ ĐĂNG NHẬP (Hiện Avatar + Menu) -->
+            <!-- KHU VỰC NGƯỜI DÙNG -->
+<div class="user-profile" id="user-panel" style="display: none;">
+    
+    <!-- Thanh thông tin -->
+    <div class="user-info" onclick="toggleDropdown()">
+        <span class="user-welcome"><b id="display-name">Nguyễn Văn Anh</b></span>
+        <img id="display-avatar" src="" alt="Avatar" class="avatar-circle">
+        <i class="fa-solid fa-caret-down caret-icon"></i>
+    </div>
+
+    <!-- Menu xổ xuống -->
+    <div class="dropdown-menu" id="user-dropdown">
+        <!-- Mũi tên trỏ lên -->
+        <div class="menu-arrow"></div>
+
+        <!-- Mục 1: Cài đặt -->
+        <a href="learns.html" id="dashboard-link">
+            <i class="fa-solid fa-gear"></i> <!-- Icon Cài đặt -->
+            Cài đặt
+        </a>
+
+        <!-- Đường kẻ ngang -->
+        <div class="menu-divider"></div>
+
+        <!-- Mục 3: Đăng xuất -->
+        <a href="#" onclick="logout()" class="logout-item">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> <!-- Icon Đăng xuất -->
+            Đăng xuất
+        </a>
+    </div>
+</div>
+
+<style>
+ /* --- USER PROFILE STYLES (Clean Style) --- */
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+/* 1. Khung chứa chính */
+.user-profile {
+    position: relative;
+    cursor: pointer;
+    margin-left: 20px;
+    user-select: none;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* 2. Thanh thông tin (Tên + Ảnh) */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0; /* Bỏ padding nền để giống ảnh */
+    transition: opacity 0.3s;
+}
+
+.user-info:hover {
+    opacity: 0.8;
+}
+
+.user-welcome {
+    font-size: 0.95rem;
+    color: #1F2937; /* Màu chữ đen xám */
+    font-weight: 500;
+}
+
+/* Mũi tên nhỏ bên cạnh Avatar */
+.caret-icon {
+    font-size: 0.8rem;
+    color: #1F2937;
+    margin-left: 5px;
+}
+
+/* Ảnh đại diện tròn */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Viền xanh lá giống trong ảnh */
+    border: 2px solid #10B981; 
+    padding: 1px; /* Tạo khoảng trắng nhỏ giữa ảnh và viền */
+}
+
+/* --- 3. MENU XỔ XUỐNG (DROPDOWN) --- */
+.dropdown-menu {
+    display: none; /* Mặc định ẩn */
+    position: absolute;
+    top: 55px; /* Khoảng cách từ trên xuống */
+    right: 0; /* Căn phải */
+    width: 260px; /* Độ rộng menu */
+    background: #FFFFFF;
+    
+    /* Bo góc và Đổ bóng mềm */
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    border: 1px solid #F3F4F6;
+    
+    padding: 8px 0;
+    z-index: 1000;
+    animation: slideUpFade 0.2s ease-out;
+}
+
+/* Class để hiện menu (JS sẽ thêm class này) */
+.dropdown-menu.show {
+    display: block;
+}
+
+/* 4. Mũi tên nhọn trỏ lên (Arrow) */
+.menu-arrow {
+    position: absolute;
+    top: -6px;
+    right: 45px; /* Căn chỉnh vị trí mũi tên thẳng với Avatar */
+    width: 12px;
+    height: 12px;
+    background: #FFFFFF;
+    
+    /* Tạo viền cho mũi tên để khớp với menu */
+    border-top: 1px solid #F3F4F6;
+    border-left: 1px solid #F3F4F6;
+    
+    transform: rotate(45deg);
+    z-index: 1;
+}
+
+/* 5. Các mục trong Menu (Link) */
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Khoảng cách giữa icon và chữ */
+    padding: 14px 24px;
+    color: #374151; /* Màu chữ xám đậm */
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 2;
+}
+
+/* Icon trong menu */
+.dropdown-menu i {
+    width: 20px;
+    text-align: center;
+    color: #6B7280; /* Màu icon xám nhạt giống ảnh */
+    font-size: 1rem;
+}
+
+/* Hiệu ứng Hover */
+.dropdown-menu a:hover {
+    background-color: #F3F4F6;
+    color: #4CAF86;
+}
+
+.dropdown-menu i {
+    width: 25px;
+    color: #9CA3AF;
+}
+
+/* 6. Đường kẻ ngang phân cách */
+.menu-divider {
+    height: 1px;
+    background-color: #E5E7EB;
+    margin: 4px 0;
+}
+
+/* Style riêng cho nút Đăng xuất (nếu muốn) */
+.logout-item:hover {
+    background-color: #FEF2F2 !important;
+    color: #DC2626 !important;
+}
+.logout-item:hover i { color: #DC2626 !important; }
+
+/* Animation xuất hiện */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+
+        </div>
+    </header>
+
+    <!-- QUICK NAV (Menu trượt ngang) -->
+    <div class="quick-nav">
+        <div class="nav-container">
+            <a href="#section-thpt" class="nav-pill active">🔥 Luyện thi Đại học</a>
+            <a href="#section-12" class="nav-pill">Lớp 12</a>
+            <a href="#section-11" class="nav-pill">Lớp 11</a>
+            <a href="#section-10" class="nav-pill">Lớp 10</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <!-- SECTION 1: LUYỆN THI ĐẠI HỌC (Combo) -->
+        <section id="section-thpt" class="course-section">
+            <div class="section-header">
+                <h2 class="section-title">Luyện thi THPT Quốc Gia (Cấp tốc)</h2>
+                <a href="#" class="view-all">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-grid">
+                <!-- Card 1 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-exam">Combo Khối A</span>
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Khoi A">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag">Toán - Lý - Hóa</div>
+                        <h3 class="card-title">Tổng ôn toàn diện Khối A - Mục tiêu 27+ điểm</h3>
+                        <div class="teacher-info">
+                            <img src="https://i.pravatar.cc/100?img=1" class="teacher-avatar"> Thầy Nguyễn Quốc Chí
+                        </div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 5.0</div>
+                            <div class="price">1,299,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-exam">Combo Khối D</span>
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Khoi D">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag">Toán - Văn - Anh</div>
+                        <h3 class="card-title">Combo Khối D: Bứt phá điểm số 3 tháng cuối</h3>
+                        <div class="teacher-info">
+                            <img src="https://i.pravatar.cc/100?img=5" class="teacher-avatar"> Cô Vũ Thị Mai Phương
+                        </div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                            <div class="price">1,199,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-exam">Combo Khối B</span>
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Khoi B">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag">Toán - Hóa - Sinh</div>
+                        <h3 class="card-title">Luyện đề thực chiến Khối B - Cam kết đỗ Y Dược</h3>
+                        <div class="teacher-info">
+                            <img src="https://i.pravatar.cc/100?img=3" class="teacher-avatar"> Thầy Thịnh Nam
+                        </div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                            <div class="price">1,350,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-exam">Đánh giá năng lực</span>
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="DGNL">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag">ĐGNL ĐHQG</div>
+                        <h3 class="card-title">Luyện thi Đánh giá năng lực HSA & APT 2025</h3>
+                        <div class="teacher-info">
+                            <img src="https://i.pravatar.cc/100?img=8" class="teacher-avatar"> Team Ulearn
+                        </div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                            <div class="price">999,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: LỚP 12 -->
+        <section id="section-12" class="course-section">
+            <div class="section-header">
+                <h2 class="section-title">Chương trình Lớp 12</h2>
+                <a href="#" class="view-all">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-grid">
+                <!-- Card Toán 12 -->
+
+                <div class="course-card" onclick="window.location.href='course_detail.html'" style="cursor: pointer;">
+                <div class="card-thumb">
+                    <span class="badge-level bg-12">Lớp 12</span>
+                    <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Toan">
+                </div>
+
+                <div class="card-body">
+                    <div class="subj-tag" style="color:#2563EB">Toán Học</div>
+                        <h3 class="card-title">Chuyên đề: Hàm số & Đồ thị</h3>
+                        <div class="teacher-info">
+                        <img src="https://i.pravatar.cc/100?img=11" class="teacher-avatar"> Thầy Tuấn Anh
+                        </div>
+                    <div class="card-footer">
+                        <div class="rating"><i class="fa-solid fa-star"></i> 5.0</div>
+                        <div class="price">499,000 đ</div>
+                    </div>
+                </div>
+
+</div>
+                <!-- Card Lý 12 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-12">Lớp 12</span>
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ly">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#7C3AED">Vật Lý</div>
+                        <h3 class="card-title">Sóng cơ & Sóng điện từ - Tổng ôn lý thuyết</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=12" class="teacher-avatar"> Thầy Chu Văn Biên</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                            <div class="price">399,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card Hóa 12 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-12">Lớp 12</span>
+                        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hoa">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#059669">Hóa Học</div>
+                        <h3 class="card-title">Este - Lipit và các hợp chất chứa Nitơ</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=13" class="teacher-avatar"> Thầy Vũ Khắc Ngọc</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                            <div class="price">450,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card Sinh 12 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-12">Lớp 12</span>
+                        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sinh">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#D97706">Sinh Học</div>
+                        <h3 class="card-title">Di truyền học quần thể & Tiến hóa</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=14" class="teacher-avatar"> Cô Phương Trang</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                            <div class="price">350,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LỚP 11 -->
+        <section id="section-11" class="course-section">
+            <div class="section-header">
+                <h2 class="section-title">Chương trình Lớp 11</h2>
+                <a href="#" class="view-all">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-grid">
+                <!-- Card Toán 11 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-11">Lớp 11</span>
+                        <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Toan 11">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#2563EB">Toán Học</div>
+                        <h3 class="card-title">Lượng giác & Tổ hợp xác suất</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=20" class="teacher-avatar"> Thầy Nguyễn Tiến Đạt</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                            <div class="price">399,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card Hóa 11 -->
+                 <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-11">Lớp 11</span>
+                        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hoa 11">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#059669">Hóa Học</div>
+                        <h3 class="card-title">Hóa học hữu cơ: Ankan, Anken, Ankin</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=21" class="teacher-avatar"> Thầy Lê Phạm Thành</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                            <div class="price">350,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card Lý 11 -->
+                 <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-11">Lớp 11</span>
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ly 11">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#7C3AED">Vật Lý</div>
+                        <h3 class="card-title">Điện tích & Điện trường - Dòng điện không đổi</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=22" class="teacher-avatar"> Thầy Phạm Trung Dũng</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                            <div class="price">300,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card Anh 11 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-11">Lớp 11</span>
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Anh 11">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#DB2777">Tiếng Anh</div>
+                        <h3 class="card-title">Ngữ pháp & Từ vựng Tiếng Anh 11 (Mới)</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=23" class="teacher-avatar"> Cô Trang Anh</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 5.0</div>
+                            <div class="price">399,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LỚP 10 -->
+        <section id="section-10" class="course-section">
+            <div class="section-header">
+                <h2 class="section-title">Chương trình Lớp 10 (Sách mới)</h2>
+                <a href="#" class="view-all">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-grid">
+                <!-- Card Toán 10 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-10">Lớp 10</span>
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Toan 10">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#2563EB">Toán Học</div>
+                        <h3 class="card-title">Vectơ & Hệ thức lượng trong tam giác</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=30" class="teacher-avatar"> Thầy Lưu Huy Thưởng</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                            <div class="price">299,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card Lý 10 -->
+                <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-10">Lớp 10</span>
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ly 10">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#7C3AED">Vật Lý</div>
+                        <h3 class="card-title">Động học chất điểm & Các định luật Newton</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=31" class="teacher-avatar"> Thầy Đỗ Ngọc Hà</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                            <div class="price">299,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card Hóa 10 -->
+                 <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-10">Lớp 10</span>
+                        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hoa 10">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#059669">Hóa Học</div>
+                        <h3 class="card-title">Cấu tạo nguyên tử & Bảng tuần hoàn</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=32" class="teacher-avatar"> Cô Nguyễn Thu Hương</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                            <div class="price">299,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card Văn 10 -->
+                 <div class="course-card">
+                    <div class="card-thumb">
+                        <span class="badge-level bg-10">Lớp 10</span>
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Van 10">
+                    </div>
+                    <div class="card-body">
+                        <div class="subj-tag" style="color:#D946EF">Ngữ Văn</div>
+                        <h3 class="card-title">Cảm thụ văn học & Kỹ năng viết văn nghị luận</h3>
+                        <div class="teacher-info"><img src="https://i.pravatar.cc/100?img=33" class="teacher-avatar"> Cô Phạm Minh Anh</div>
+                        <div class="card-footer">
+                            <div class="rating"><i class="fa-solid fa-star"></i> 5.0</div>
+                            <div class="price">350,000 đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script Logic (Menu Active + Auth Check) -->
+    <script>
+        // Sử dụng DOMContentLoaded để đảm bảo HTML tải xong mới chạy JS
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // ============================================
+            // 1. LOGIC MENU TRƯỢT (ĐÃ SỬA LỖI NAVPILLS)
+            // ============================================
+            const navPills = document.querySelectorAll('.nav-pill');
+            
+            // Kiểm tra xem có tìm thấy menu không để tránh lỗi console
+            if (navPills.length > 0) {
+                navPills.forEach(pill => {
+                    pill.addEventListener('click', function() {
+                        // Xóa active ở tất cả các nút
+                        navPills.forEach(p => p.classList.remove('active'));
+                        // Thêm active vào nút vừa bấm
+                        this.classList.add('active');
+                    });
+                });
+            }
+
+            // ============================================
+            // 2. LOGIC KIỂM TRA ĐĂNG NHẬP
+            // ============================================
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userName = localStorage.getItem('userName');
+            const userRole = localStorage.getItem('userRole');
+            const userAvatar = localStorage.getItem('userAvatar');
+
+            const guestPanel = document.getElementById('guest-panel');
+            const userPanel = document.getElementById('user-panel');
+            
+            if (isLoggedIn === 'true') {
+                // Đã đăng nhập -> Hiện Avatar, Ẩn nút Login
+                if(guestPanel) guestPanel.style.display = 'none';
+                if(userPanel) userPanel.style.display = 'flex';
+                
+                // Điền thông tin user
+                const nameEl = document.getElementById('display-name');
+                const avatarEl = document.getElementById('display-avatar');
+                
+                if(nameEl) nameEl.textContent = userName || "Học viên";
+                if(avatarEl) avatarEl.src = userAvatar || "https://i.pravatar.cc/150?img=12";
+
+                // Phân quyền link Dashboard
+                const dashLink = document.getElementById('dashboard-link');
+                if(dashLink) {
+                    if (userRole === 'admin') {
+                        dashLink.href = 'admin-users.html';
+                        dashLink.innerHTML = '<i class="fa-solid fa-user-shield"></i> Trang Quản Trị';
+                    } else if (userRole === 'teacher') {
+                        dashLink.href = 'teacher-create-course.html';
+                        dashLink.innerHTML = '<i class="fa-solid fa-chalkboard-user"></i> Trang Giáo Viên';
+                    } else {
+                        dashLink.href = 'cai_dat.html';
+                        dashLink.innerHTML = '<i class="fa-solid fa-gauge-high"></i> Cài đặt';
+                    }
+                }
+
+            } else {
+                // Chưa đăng nhập
+                if(guestPanel) guestPanel.style.display = 'block';
+                if(userPanel) userPanel.style.display = 'none';
+            }
+        });
+
+        // ============================================
+        // 3. CÁC HÀM HỖ TRỢ (Toggle Menu, Logout)
+        // ============================================
+        
+        function toggleDropdown() {
+            const menu = document.getElementById('user-dropdown');
+            if (menu) {
+                if (menu.style.display === 'block') {
+                    menu.style.display = 'none';
+                } else {
+                    menu.style.display = 'block';
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.reload();
+        }
+
+        // Đóng menu khi click ra ngoài
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-profile')) {
+                const menu = document.getElementById('user-dropdown');
+                if (menu) menu.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

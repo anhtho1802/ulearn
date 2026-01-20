@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết khóa học - Ulearn</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- BIẾN MÀU SẮC --- */
+        :root {
+            --primary-blue: #0065F2;
+            --blue-hover: #0054c7;
+            --bg-body: #F9FAFB;
+            --white: #FFFFFF;
+            --text-main: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Be Vietnam Pro', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER (Giữ nguyên từ các trang trước) --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center; padding: 15px 40px;
+            background-color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 26px; font-weight: 800; color: var(--primary-blue); display: flex; align-items: center; gap: 5px; }
+        nav ul { display: flex; gap: 30px; }
+        nav a { color: var(--text-light); font-weight: 600; font-size: 15px; transition: 0.3s; }
+        nav a:hover { color: var(--primary-blue); }
+        .auth-buttons a { color: var(--primary-blue); font-weight: 700; }
+
+        /* --- BREADCRUMB --- */
+        .breadcrumb {
+            max-width: 1200px; margin: 20px auto; padding: 0 20px;
+            color: var(--text-light); font-size: 0.9rem;
+        }
+        .breadcrumb i { font-size: 0.7rem; margin: 0 8px; }
+        .breadcrumb span { color: var(--text-main); font-weight: 500; }
+
+        /* --- LAYOUT CHÍNH --- */
+        .course-container {
+            max-width: 1200px; margin: 0 auto 60px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 2fr 1fr; gap: 40px;
+            position: relative;
+        }
+
+        /* --- CỘT TRÁI: NỘI DUNG --- */
+        .course-main { display: flex; flex-direction: column; gap: 30px; }
+
+        /* 1. Video Player Area */
+        .video-wrapper {
+            position: relative; width: 100%; padding-top: 56.25%; /* 16:9 Ratio */
+            background: #000; border-radius: 12px; overflow: hidden;
+        }
+        .video-wrapper iframe, .video-wrapper img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+        }
+        /* Nút Play giả lập */
+        .preview-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s;
+        }
+        .preview-overlay:hover { background: rgba(0,0,0,0.2); }
+        .play-btn {
+            width: 70px; height: 70px; background: var(--white); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: var(--primary-blue);
+            font-size: 24px; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% {box-shadow: 0 0 0 0 rgba(255,255,255,0.7);} 70% {box-shadow: 0 0 0 20px rgba(255,255,255,0);} 100% {box-shadow: 0 0 0 0 rgba(255,255,255,0);} }
+
+        /* 2. Course Header Info */
+        .course-info h1 { font-size: 2rem; font-weight: 800; margin-bottom: 15px; line-height: 1.3; }
+        .course-meta { display: flex; gap: 20px; font-size: 0.95rem; color: var(--text-light); margin-bottom: 20px; }
+        .course-meta i { color: #F59E0B; margin-right: 5px; }
+        .teacher-mini { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text-main); }
+        .teacher-mini img { width: 30px; height: 30px; border-radius: 50%; }
+
+        /* 3. Tabs Navigation */
+        .tabs-nav {
+            display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+        }
+        .tab-btn {
+            padding: 15px 25px; background: none; border: none; font-size: 1rem; font-weight: 600;
+            color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s;
+        }
+        .tab-btn.active { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
+        .tab-btn:hover { color: var(--primary-blue); }
+
+        /* 4. Tab Content: Curriculum (Chương trình học) */
+        .curriculum-section { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 20px; }
+        
+        .chapter { margin-bottom: 15px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .chapter-header {
+            background: #F8FAFC; padding: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+        }
+        .chapter-header:hover { background: #F1F5F9; }
+        .chapter-content { display: none; /* Mặc định ẩn */ }
+        .chapter-content.show { display: block; }
+
+        .lesson {
+            display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-top: 1px solid var(--border);
+            font-size: 0.95rem; cursor: pointer; transition: 0.2s;
+        }
+        .lesson:hover { background-color: #F8FAFC; color: var(--primary-blue); }
+        .lesson-left { display: flex; align-items: center; gap: 10px; }
+        .icon-type { color: var(--text-light); width: 20px; text-align: center; }
+        
+        .badge-preview { background: #E0F2FE; color: var(--primary-blue); font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; margin-left: 10px; font-weight: 600; }
+        .time-dur { font-size: 0.85rem; color: var(--text-light); }
+        .locked { color: var(--text-light); cursor: not-allowed; }
+        .locked i { color: #9CA3AF; }
+
+        /* 5. Tab Content: Instructor */
+        .instructor-card {
+            display: flex; gap: 20px; background: var(--white); padding: 25px; border-radius: 12px; border: 1px solid var(--border);
+        }
+        .inst-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; }
+        .inst-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .inst-role { color: var(--primary-blue); font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+        .inst-desc { font-size: 0.95rem; line-height: 1.6; color: var(--text-light); }
+
+        /* 6. Reviews */
+        .review-box { background: var(--white); padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 15px; }
+        .user-review { display: flex; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .ur-avatar { width: 45px; height: 45px; border-radius: 50%; background: #ddd; }
+        .ur-content h4 { font-size: 1rem; margin-bottom: 5px; }
+        .ur-stars { color: #F59E0B; font-size: 0.8rem; margin-bottom: 8px; }
+        .ur-text { font-size: 0.95rem; color: #4B5563; line-height: 1.5; }
+
+        /* --- CỘT PHẢI: SIDEBAR (STICKY) --- */
+        .course-sidebar { position: relative; }
+        .sidebar-sticky { position: sticky; top: 100px; } /* Dính khi cuộn */
+
+        .sidebar-card {
+            background: var(--white); border-radius: 16px; padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid var(--border);
+        }
+
+        .price-section { margin-bottom: 20px; text-align: center; }
+        .current-price { font-size: 2rem; font-weight: 800; color: var(--text-main); }
+        .old-price { text-decoration: line-through; color: var(--text-light); font-size: 1rem; margin-left: 10px; }
+        .discount-tag { background: #FEF2F2; color: #DC2626; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-top: 5px; }
+
+        .btn-action {
+            display: block; width: 100%; padding: 15px; border-radius: 50px; border: none; font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; transition: 0.3s; margin-bottom: 12px; text-align: center;
+        }
+        .btn-buy { background: var(--primary-blue); color: var(--white); }
+        .btn-buy:hover { background: var(--blue-hover); box-shadow: 0 5px 15px rgba(0, 101, 242, 0.3); }
+
+        .features-list { margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; }
+        .features-list li { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.95rem; color: var(--text-main); }
+        .features-list i { color: var(--primary-blue); margin-right: 10px; width: 20px; }
+        .features-list strong { color: var(--text-main); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .course-container { grid-template-columns: 1fr; }
+            .sidebar-sticky { position: relative; top: 0; order: -1; margin-bottom: 30px; }
+            .course-info h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo"><i class="fa-solid fa-shapes"></i> Ulearn</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="course.html">Khóa học</a></li>
+                <li><a href="learns.html">Luyện đề</a></li>
+            </ul>
+        </nav>
+
+        <!-- KHU VỰC TÀI KHOẢN (ĐỒNG BỘ) -->
+        <div class="header-actions">
+            
+            <!-- 1. CHƯA ĐĂNG NHẬP -->
+            <div class="auth-buttons" id="guest-panel">
+                <a href="login.html" class="btn-login" style="font-weight: 700; color: #0065F2;">Đăng nhập</a>
+            </div>
+
+            <!-- 2. ĐÃ ĐĂNG NHẬP -->
+            <div class="user-profile" id="user-panel" style="display: none; align-items: center; gap: 10px; cursor: pointer; position: relative;">
+                <div class="user-info" onclick="toggleDropdown()" style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 0.9rem; color: #1F2937;"><b id="display-name">User</b></span>
+                    <img id="display-avatar" src="" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #10B981;">
+                    <i class="fa-solid fa-caret-down" style="font-size: 0.8rem; color: #666;"></i>
+                </div>
+
+                <!-- Menu con -->
+                <div class="dropdown-menu" id="user-dropdown" style="display: none; position: absolute; top: 55px; right: 0; background: #fff; width: 240px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); border-radius: 8px; overflow: hidden; border: 1px solid #eee; z-index: 1000;">
+                    <a href="#" id="learns" style="display: block; padding: 12px 20px; color: #333; text-decoration: none; font-size: 0.9rem; border-bottom: 1px solid #f0f0f0; transition: 0.2s;">
+                        <i class="fa-solid fa-gear" style="width: 25px; color: #6B7280;"></i> Cài đặt
+                    </a>
+                    
+                    <!-- Link dành cho Học viên -->
+
+                    <div style="border-top: 1px solid #eee; margin: 5px 0;"></div>
+
+                    <a href="#" onclick="logout()" style="display: block; padding: 12px 20px; color: #EF4444; text-decoration: none; font-size: 0.9rem; transition: 0.2s;">
+                        <i class="fa-solid fa-right-from-bracket" style="width: 25px;"></i> Đăng xuất
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="index.html">Trang chủ</a> <i class="fa-solid fa-chevron-right"></i>
+        <a href="courses.html">Khóa học</a> <i class="fa-solid fa-chevron-right"></i>
+        <span>Toán 12: Chuyên đề Hàm số</span>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="course-container">
+        
+        <!-- LEFT COLUMN -->
+        <div class="course-main">
+            <!-- 1. Video Player -->
+            <div class="video-wrapper">
+                <!-- Ảnh Thumbnail giả lập -->
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Thumbnail">
+                <div class="preview-overlay">
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                </div>
+            </div>
+
+            <!-- 2. Course Info -->
+            <div class="course-info">
+                <h1>Toán 12: Chinh phục điểm 9+ chuyên đề Hàm số & Đồ thị</h1>
+                <div class="course-meta">
+                    <div class="teacher-mini">
+                        <img src="https://i.pravatar.cc/100?img=11" alt="GV"> Thầy Tuấn Anh
+                    </div>
+                    <span><i class="fa-solid fa-star"></i> 5.0 (320 đánh giá)</span>
+                    <span><i class="fa-solid fa-user-group"></i> 2,500 học viên</span>
+                </div>
+            </div>
+
+            <!-- 3. Tabs -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="openTab('curriculum')">Chương trình học</button>
+                <button class="tab-btn" onclick="openTab('instructor')">Giảng viên</button>
+                <button class="tab-btn" onclick="openTab('reviews')">Đánh giá</button>
+            </div>
+
+            <!-- TAB CONTENT: CURRICULUM -->
+            <div id="curriculum" class="tab-content">
+                <div class="curriculum-section">
+                    <div style="margin-bottom: 20px; display: flex; justify-content: space-between;">
+                        <h3 style="font-size: 1.2rem;">Nội dung khóa học</h3>
+                        <span style="color: #666;">5 chương • 45 bài giảng</span>
+                    </div>
+
+                    <!-- Chapter 1 -->
+                    <div class="chapter">
+                        <div class="chapter-header" onclick="toggleChapter(this)">
+                            <span>Chương 1: Sự đồng biến, nghịch biến</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="chapter-content show">
+                            <div class="lesson">
+                                <div class="lesson-left">
+                                    <i class="fa-solid fa-circle-play icon-type"></i>
+                                    <span>Bài 1: Lý thuyết tính đơn điệu</span>
+                                    <span class="badge-preview">Học thử</span>
+                                </div>
+                                <span class="time-dur">12:30</span>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-left">
+                                    <i class="fa-solid fa-circle-play icon-type"></i>
+                                    <span>Bài 2: Các dạng toán cơ bản</span>
+                                </div>
+                                <div class="locked"><i class="fa-solid fa-lock"></i></div>
+                            </div>
+                             <div class="lesson">
+                                <div class="lesson-left">
+                                    <i class="fa-solid fa-file-lines icon-type"></i>
+                                    <span>Bài tập tự luyện số 01</span>
+                                </div>
+                                <div class="locked"><i class="fa-solid fa-lock"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chapter 2 -->
+                    <div class="chapter">
+                        <div class="chapter-header" onclick="toggleChapter(this)">
+                            <span>Chương 2: Cực trị của hàm số</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="chapter-content">
+                            <div class="lesson">
+                                <div class="lesson-left">
+                                    <i class="fa-solid fa-circle-play icon-type"></i>
+                                    <span>Bài 1: Định nghĩa cực trị</span>
+                                </div>
+                                <div class="locked"><i class="fa-solid fa-lock"></i></div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-left">
+                                    <i class="fa-solid fa-circle-play icon-type"></i>
+                                    <span>Bài 2: Bài toán tìm m để hàm có cực trị</span>
+                                </div>
+                                <div class="locked"><i class="fa-solid fa-lock"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: INSTRUCTOR -->
+            <div id="instructor" class="tab-content" style="display: none;">
+                <div class="instructor-card">
+                    <img src="https://i.pravatar.cc/100?img=11" class="inst-avatar">
+                    <div class="inst-info">
+                        <h3>Thầy Nguyễn Tuấn Anh</h3>
+                        <span class="inst-role">Thạc sĩ Toán học - ĐH Sư Phạm HN</span>
+                        <p class="inst-desc">
+                            Với hơn 10 năm kinh nghiệm luyện thi Đại học, thầy Tuấn Anh nổi tiếng với phương pháp giải nhanh trắc nghiệm và tư duy logic. Thầy đã giúp hàng ngàn học sinh đỗ vào các trường Top đầu như Bách Khoa, Y Hà Nội, Ngoại Thương.
+                        </p>
+                        <div style="margin-top: 15px; display: flex; gap: 15px;">
+                            <span><i class="fa-solid fa-user-graduate"></i> 50,000+ Học viên</span>
+                            <span><i class="fa-solid fa-circle-play"></i> 12 Khóa học</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- TAB CONTENT: REVIEWS -->
+             <div id="reviews" class="tab-content" style="display: none;">
+                <div class="review-box">
+                    <h3 style="margin-bottom: 20px;">Đánh giá từ học viên</h3>
+                    
+                    <!-- Review 1 -->
+                    <div class="user-review">
+                        <img src="https://i.pravatar.cc/100?img=3" class="ur-avatar">
+                        <div class="ur-content">
+                            <h4>Trần Minh Đức</h4>
+                            <div class="ur-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="ur-text">Khóa học rất hay, thầy giảng dễ hiểu. Nhờ thầy mà em đã nắm chắc phần Hàm số, không còn sợ các bài vận dụng cao nữa.</p>
+                        </div>
+                    </div>
+                     <!-- Review 2 -->
+                     <div class="user-review">
+                        <img src="https://i.pravatar.cc/100?img=5" class="ur-avatar">
+                        <div class="ur-content">
+                            <h4>Lê Thị Thu</h4>
+                            <div class="ur-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="ur-text">Bài tập tự luyện rất sát với đề thi thật. Hệ thống chấm điểm nhanh và giải chi tiết.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: SIDEBAR -->
+        <div class="course-sidebar">
+            <div class="sidebar-sticky">
+                <div class="sidebar-card">
+                    <div class="price-section">
+                        <span class="current-price">499,000 đ</span>
+                        <span class="old-price">1,200,000 đ</span>
+                        <br>
+                        <span class="discount-tag">Giảm 58%</span>
+                    </div>
+
+                    <button class="btn-action btn-buy" onclick="handleBuyCourse()">Đăng ký học ngay</button>
+
+                    <div style="text-align: center; margin-top: 10px; font-size: 0.85rem; color: #666;">
+                        Hoàn tiền trong 7 ngày nếu không hài lòng
+                    </div>
+
+                    <ul class="features-list">
+                        <li><span><i class="fa-solid fa-clock"></i> Thời lượng</span> <strong>12 giờ 30 phút</strong></li>
+                        <li><span><i class="fa-solid fa-file-lines"></i> Bài giảng</span> <strong>45 bài</strong></li>
+                        <li><span><i class="fa-solid fa-infinity"></i> Sở hữu</span> <strong>Trọn đời</strong></li>
+                        <li><span><i class="fa-solid fa-mobile-screen"></i> Truy cập</span> <strong>Mobile, Web</strong></li>
+                        <li><span><i class="fa-solid fa-certificate"></i> Chứng chỉ</span> <strong>Có</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT TỔNG HỢP -->
+    <script>
+        // --- 1. LOGIC GIAO DIỆN KHÓA HỌC (TAB & ACCORDION) ---
+        function openTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.style.display = 'none');
+            
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        function toggleChapter(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('show');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- 2. LOGIC KIỂM TRA ĐĂNG NHẬP & PHÂN QUYỀN ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userName = localStorage.getItem('userName');
+            const userRole = localStorage.getItem('userRole');
+            const userAvatar = localStorage.getItem('userAvatar');
+
+            const guestPanel = document.getElementById('guest-panel');
+            const userPanel = document.getElementById('user-panel');
+            
+            if (isLoggedIn === 'true') {
+                // Đã đăng nhập
+                if(guestPanel) guestPanel.style.display = 'none';
+                if(userPanel) userPanel.style.display = 'flex';
+                
+                // Điền thông tin
+                document.getElementById('display-name').textContent = userName || "Học viên";
+                document.getElementById('display-avatar').src = userAvatar || "https://i.pravatar.cc/150?img=12";
+
+                // Xử lý Menu theo Role
+                const dashLink = document.getElementById('dashboard-link');
+                const myCourseLink = document.getElementById('my-course-link');
+
+                if (userRole === 'admin') {
+                    dashLink.href = 'admin-users.html';
+                    dashLink.innerHTML = '<i class="fa-solid fa-user-shield" style="width:25px; color:#6B7280;"></i> Trang Quản Trị';
+                    if(myCourseLink) myCourseLink.style.display = 'none';
+                } 
+                else if (userRole === 'teacher') {
+                    dashLink.href = 'teacher-create-course.html';
+                    dashLink.innerHTML = '<i class="fa-solid fa-chalkboard-user" style="width:25px; color:#6B7280;"></i> Trang Giáo Viên';
+                    if(myCourseLink) myCourseLink.style.display = 'none';
+                } 
+                else {
+                    // Học viên
+                    dashLink.href = 'dashboard.html';
+                    dashLink.innerHTML = '<i class="fa-solid fa-gauge-high" style="width:25px; color:#6B7280;"></i> Cài đặt';
+                    if(myCourseLink) myCourseLink.style.display = 'block';
+                }
+
+            } else {
+                // Chưa đăng nhập
+                if(guestPanel) guestPanel.style.display = 'block';
+                if(userPanel) userPanel.style.display = 'none';
+            }
+        });
+
+        // --- CÁC HÀM HỖ TRỢ MENU ---
+        function toggleDropdown() {
+            const menu = document.getElementById('user-dropdown');
+            if (menu) menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.reload();
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-profile')) {
+                const menu = document.getElementById('user-dropdown');
+                if (menu) menu.style.display = 'none';
+            }
+        }
+    </script>
+
+    <script>
+    function handleBuyCourse() {
+        // Kiểm tra xem đã đăng nhập chưa (dựa vào localStorage từ các bước trước)
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+        if (isLoggedIn === 'true') {
+            // Nếu rồi -> Chuyển sang trang thanh toán
+            window.location.href = 'payments.html';
+        } else {
+            // Nếu chưa -> Thông báo và chuyển về trang đăng nhập
+            alert("Vui lòng đăng nhập để đăng ký khóa học!");
+            window.location.href = 'login.html';
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulearn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="/assets/css/reset.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+     <!-- Header -->
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Ulearn</div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Trang chủ</a></li>
+                <li><a href="course.html">Khóa học</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Tin tức</a></li>
+            </ul>
+        </nav>
+
+        <!-- KHU VỰC TÀI KHOẢN (ĐÃ SỬA) -->
+        <div class="header-right">
+            
+            <!-- 1. GIAO DIỆN KHÁCH (Mặc định hiện) -->
+            <div id="guest-panel">
+                <a href="login.html" class="btn-bdh">Bắt đầu học</a>
+            </div>
+
+            <!-- 2. GIAO DIỆN HỌC VIÊN (Mặc định ẩn) -->
+            <div id="user-panel" class="user-profile" style="display: none;">
+                <div class="user-info" onclick="toggleDropdown()">
+                    <span class="user-welcome">Xin chào, <b id="display-name">Học Viên</b></span>
+                    <img id="display-avatar" src="" alt="Avatar" class="avatar-circle">
+                    <i class="fa-solid fa-caret-down"></i>
+                </div>
+
+                <!-- Menu con khi bấm vào ảnh -->
+                <div class="dropdown-menu" id="user-dropdown">
+                    <div class="menu-arrow"></div>
+                    <!-- SỬA DÒNG NÀY: Thêm id="dashboard-link" và xóa href cứng -->
+    <a href="#" id="dashboard-link">
+        <i class="fa-solid fa-gauge-high"></i> Khóa học của tôi
+    </a>
+    <hr>
+    <a href="#" onclick="logout()" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-text">
+            <h1 class="hero-headline">
+                Khai phá <br>
+                <span class="highlight-text">Tiềm năng</span> của bạn cùng Ulearn <br>
+            </h1>
+            <p class="hero-desc">
+                “Học tập từ những giảng viên hàng đầu và nâng tầm kiến thức của bạn lên một tầm cao mới - mọi lúc, mọi nơi.”
+            </p>
+            <div class="hero-actions">
+                <a href="#section2" class="btn-primary">
+                    Khám phá khóa học <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Cột Phải: Hình ảnh -->
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&remove-bg=true" alt="Student" class="main-img" style="mix-blend-mode: multiply;">
+
+            <!-- Floating Card 1: Progress -->
+            <div class="floating-card card-progress">
+                <div class="circle-chart">
+                    <span class="circle-text">87%</span>
+                </div>
+                <div class="card-label">Tỷ lệ hoàn thành khóa học</div>
+            </div>
+
+            <!-- Floating Card 2: Community -->
+            <div class="floating-card card-community">
+                <div class="avatar-group">
+                    <img src="https://i.pravatar.cc/100?img=1" alt="User">
+                    <img src="https://i.pravatar.cc/100?img=2" alt="User">
+                    <img src="https://i.pravatar.cc/100?img=3" alt="User">
+                </div>
+                <div class="community-text">
+                    <strong>Cộng đồng</strong>
+                    <span>1200+ Học viên</span>
+                </div>
+            </div>
+
+            <!-- Floating Card 3: Stats -->
+            <div class="floating-card card-stats">
+                <div class="icon-box">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="stats-text">
+                    <span>Khóa học đã bán</span>
+                    <strong>100,000+</strong>
+                </div>
+            </div>
+        </div>
+    <!-- NÚT CHAT NỔI (FLOATING CHAT) -->
+    <a href="#" class="floating-chat" title="Chat với chúng tôi">
+        <i class="fa-solid fa-message"></i>
+        <!-- Hiệu ứng sóng lan tỏa -->
+        <span class="ping-wave"></span>
+    </a>
+    </section>
+
+
+<!-- SECTION 2: CHƯƠNG TRÌNH ĐÀO TẠO -->
+    <section class="section2">
+    <section id="section2" class="section2">
+        <div class="container">
+            <div class="program-header">
+                <h2 class="section-title">
+                    Kiến thức chuẩn<br>
+                    Lộ trình rõ<br>
+                    Kết quả thật.
+                </h2>
+                <p class="section-desc">
+                    Cùng bạn chinh phục mọi môn học.
+                </p>
+            </div>
+            <div class="program-grid">
+
+                <div class="program-card card-ielts">
+                    <div class="card-content">
+                        <h3>Toán</h3>
+                        <p>Hệ thống hóa kiến thức từ cơ bản đến nâng cao, rèn kỹ năng giải bài nhanh – chính xác với lộ trình bám sát chương trình THPT.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-arrow"><i class="fa-solid fa-chevron-up"></i></button>
+                    </div>
+                </div>
+
+                <div class="program-card card-toeic">
+                    <div class="card-content">
+                        <h3>Vật lý</h3>
+                        <p>Hiểu bản chất hiện tượng – nắm chắc công thức – thành thạo phương pháp giải qua bài tập phân dạng rõ ràng và mô phỏng trực quan.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-arrow"><i class="fa-solid fa-chevron-up"></i></button>
+                    </div>
+                </div>
+
+                <div class="program-card card-hsk">
+                    <div class="card-content">
+                        <h3>Hóa học</h3>
+                        <p>Nắm vững lý thuyết trọng tâm, thực hành các dạng bài tính toán – viết phương trình phản ứng với hệ thống luyện tập thông minh.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-arrow"><i class="fa-solid fa-chevron-up"></i></button>
+                    </div>
+                </div>
+
+                <div class="program-card card-preptalk">
+                    <div class="card-content">
+                        <h3>Sinh học</h3>
+                        <p>Tiếp cận kiến thức sinh học dễ hiểu, logic và hiện đại; củng cố tư duy khoa học với bài tập ứng dụng và sơ đồ hóa nội dung.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-arrow"><i class="fa-solid fa-chevron-up"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <script>
+    (function(){
+        const header = document.querySelector('header');
+        const headerHeight = header ? header.offsetHeight : 72;
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', function(e){
+            const id = this.getAttribute('href').slice(1);
+            const target = document.getElementById(id);
+            if(!target) return;
+            e.preventDefault();
+            const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
+            window.scrollTo({ top, behavior: 'smooth' });
+          });
+        });
+    })();
+    </script>
+    </section>
+
+
+<!-- ABOUT SECTION (Về chúng tôi) -->
+    <section class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Về hệ thống Ulearn</h2>
+                <div class="divider"></div>
+                <p class="section-desc">
+                    Ulearn tự hào là nền tảng tiên phong ứng dụng AI vào giáo dục, mang lại trải nghiệm học tập cá nhân hóa cho hàng triệu học sinh Việt Nam với đội ngũ giáo viên chất lượng và lộ trình hiện đại.
+                </p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-media">
+
+                    <img src="https://vttu.edu.vn/wp-content/uploads/2024/05/Hinh-7.-Vai-tro-giao-duc-1536x870.jpg" alt="Ulearn Campus">
+                </div>
+
+                <div class="about-text">
+                    <h3>Cam kết chất lượng, tận tâm giáo dục</h3>
+                    <p class="italic-intro">
+                        Chúng tôi luôn đặt sự tiến bộ của học viên và chất lượng kiến thức lên hàng đầu, cam kết đầu ra bằng văn bản.
+                    </p>
+
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Kho bài giảng đa dạng, bám sát sách giáo khoa mới.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Gia sư AI hỗ trợ giải đáp thắc mắc 24/7.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Công nghệ Adaptive Learning tối ưu hóa lộ trình.</span>
+                        </li>
+                    </ul>
+
+                    <p class="closing-text">
+                        Chúng tôi cam kết mang đến cho bạn nền tảng kiến thức vững chắc, tự tin chinh phục mọi kỳ thi quan trọng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- STUDENT SUCCESS SECTION 3-->
+    <section class="section3">
+        <div class="container-fluid">
+            <div class="success-header">
+                <h2>100.000+ học viên</h2>
+                <p>đạt <strong>thành tích cao trong kì thi THPT quốc gia</strong> sau khi học tại Ulearn</p>
+            </div>
+
+            <div class="marquee-wrapper">
+                <div class="marquee-track scroll-left">
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1727709699241-efabfa10aaa5?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Yến Nhi</span>
+                            <span class="pill-score">9.5 Toán</span>
+                        </div>
+                    </div>
+                    <div class="student-card" style="background-image: url('https://plus.unsplash.com/premium_photo-1661502959229-c25eeca7855c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fG4lRTElQkIlQUYlMjBuZyVDNiVCMCVFMSVCQiU5RGklMjB2aSVFMSVCQiU4N3R8ZW58MHx8MHx8fDA%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Khánh Chi</span>
+                            <span class="pill-score">10 Vật lý</span>
+                        </div>
+                    </div>
+
+                    <div class="student-card" style="background-image: url('https://plus.unsplash.com/premium_photo-1661389580359-383ccddd7b46?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHRoYW5oJTIwbmklQzMlQUFuJTIwbiVFMSVCQiVBRm5nJUM2JUIwJUUxJUJCJTlEaSUyMHZpJUUxJUJCJTg3dHxlbnwwfHwwfHx8MA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Mẫn Nhi</span>
+                            <span class="pill-score">9 Sinh học</span>
+                        </div>
+                    </div>
+
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1722263147569-fa8873772867?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHRoYW5oJTIwbmklQzMlQUFuJTIwbiVFMSVCQiVBRm5nJUM2JUIwJUUxJUJCJTlEaSUyMHZpJUUxJUJCJTg3dHxlbnwwfHwwfHx8MA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Thanh Thảo</span>
+                            <span class="pill-score">10 Toán</span>
+                        </div>
+                    </div>
+
+                     <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1739596676794-51e1339c255d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHRoYW5oJTIwbmklQzMlQUFuJTIwbmFtJTIwbmclQzYlQjAlRTElQkIlOURpJTIwdmklRTElQkIlODd0fGVufDB8fDB8fHww');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Văn Hậu</span>
+                            <span class="pill-score">9.5 Hóa học</span>
+                        </div>
+                    </div>
+
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1611403119860-57c4937ef987?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHRoYW5oJTIwbmklQzMlQUFuJTIwbmFtJTIwbmclQzYlQjAlRTElQkIlOURpJTIwdmklRTElQkIlODd0fGVufDB8fDB8fHww');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Nhật Minh</span>
+                            <span class="pill-score">9.5 Toán</span>
+                        </div>
+                    </div>
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1619431539291-9d3e43cc02bb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGglQzMlQUNuaCUyMCVFMSVCQSVBM25oJTIwZyVDMyVBMWklMjB2aSVFMSVCQiU4N3QlMjBuYW18ZW58MHx8MHx8fDA%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Ngọc Hà</span>
+                            <span class="pill-score">10 Hóa học</span>
+                        </div>
+                    </div>
+                    <div class="student-card" style="background-image: url('https://plus.unsplash.com/premium_photo-1675034393378-df55b8d93459?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjV8fGglQzMlQUNuaCUyMCVFMSVCQSVBM25oJTIwZyVDMyVBMWklMjB2aSVFMSVCQiU4N3QlMjBuYW18ZW58MHx8MHx8fDA%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Minh Nguyệt</span>
+                            <span class="pill-score">9.5 Toán</span>
+                        </div>
+                    </div>
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1603642281952-f6b515aa3458?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzV8fHRoYW5oJTIwbmklQzMlQUFuJTIwbiVFMSVCQiVBRm5nJUM2JUIwJUUxJUJCJTlEaSUyMHZpJUUxJUJCJTg3dHxlbnwwfHwwfHx8MA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Yến Dung</span>
+                            <span class="pill-score">10 Toán</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="marquee-wrapper" style="margin-top: 20px;">
+                <div class="marquee-track scroll-right">
+
+                    <div class="student-card" style="background-image: url('https://plus.unsplash.com/premium_photo-1661683653197-ca2d0aab80eb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDF8fHRoYW5oJTIwbmklQzMlQUFuJTIwbiVFMSVCQiVBRm5nJUM2JUIwJUUxJUJCJTlEaSUyMHZpJUUxJUJCJTg3dHxlbnwwfHwwfHx8MA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Tiểu Thanh</span>
+                            <span class="pill-score">9.5 Sinh học</span>
+                        </div>
+                    </div>
+
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1743763700766-e20262ba66ac?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTR8fGglQzMlQUNuaCUyMCVFMSVCQSVBM25oJTIwZyVDMyVBMWklMjB2aSVFMSVCQiU4N3QlMjBuYW18ZW58MHx8MHx8fDA%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Ngọc Hương</span>
+                            <span class="pill-score">9 Toán</span>
+                        </div>
+                    </div>
+
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1695800998493-ccff5ea292ea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fGglQzMlQUNuaCUyMCVFMSVCQSVBM25oJTIwbmFtJTIwdGhhbmglMjBuaSVDMyVBQW4lMjB2aSVFMSVCQiU4N3QlMjBuYW18ZW58MHx8MHx8fDA%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Bảo Phúc</span>
+                            <span class="pill-score">9.5 Hóa học</span>
+                        </div>
+                    </div>
+
+                    <div class="student-card" style="background-image: url('https://plus.unsplash.com/premium_photo-1733342480768-f48f13ae3218?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fGglQzMlQUNuaCUyMCVFMSVCQSVBM25oJTIwbmFtJTIwdGhhbmglMjBuaSVDMyVBQW4lMjB2aSVFMSVCQiU4N3QlMjBuYW18ZW58MHx8MHx8fDA%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Gia Đạt</span>
+                            <span class="pill-score">9.5 Toán</span>
+                        </div>
+                    </div>
+
+                     <div class="student-card" style="background-image: url('https://plus.unsplash.com/premium_photo-1661658551932-edfa4a512b54?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Minh Tú</span>
+                            <span class="pill-score">8.5 Vật lý</span>
+                        </div>
+                    </div>
+
+
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1633058850587-f94e732dc286?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjB8fHRoYW5oJTIwbmklQzMlQUFuJTIwbiVFMSVCQiVBRm5nJUM2JUIwJUUxJUJCJTlEaSUyMHZpJUUxJUJCJTg3dHxlbnwwfHwwfHx8MA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Bảo Thanh</span>
+                            <span class="pill-score">9.5 Sinh học</span>
+                        </div>
+                    </div>
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1708268519082-dadbf31b24b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjV8fHRoYW5oJTIwbmklQzMlQUFuJTIwbiVFMSVCQiVBRm5nJUM2JUIwJUUxJUJCJTlEaSUyMHZpJUUxJUJCJTg3dHxlbnwwfHwwfHx8MA%3D%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Ngọc Mai</span>
+                            <span class="pill-score">9.5 Sinh học</span>
+                        </div>
+                    </div>
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1620295694696-f57fc3ae9182?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODJ8fGglQzMlQUNuaCUyMCVFMSVCQSVBM25oJTIwbmFtJTIwdGhhbmglMjBuaSVDMyVBQW4lMjB2aSVFMSVCQiU4N3QlMjBuYW18ZW58MHx8MHx8fDA%3D');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Bảo Khánh</span>
+                            <span class="pill-score">8.5 Vật lý</span>
+                        </div>
+                    </div>
+                    <div class="student-card" style="background-image: url('https://images.unsplash.com/photo-1632024214984-70fd44958956?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjE2fHxoJUMzJUFDbmglMjAlRTElQkElQTNuaCUyMG5hbSUyMHRoYW5oJTIwbmklQzMlQUFuJTIwdmklRTElQkIlODd0JTIwbmFtfGVufDB8fDB8fHww');">
+                        <div class="card-overlay">
+                            <span class="pill-name">Gia Huy</span>
+                            <span class="pill-score">8.5 Sinh học</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- SECTION REVIEW NGANG -->
+<section class="horizontal-review-section">
+    <div class="h-review-container">
+        <!-- Header căn giữa -->
+        <div class="h-review-header">
+            <h2>Được đánh giá cao bởi hàng trăm nghìn học viên đã và đang theo học</h2>
+            <p>
+                Đây chính là sự ghi nhận lớn nhất với Ulearn để chúng tôi có động lực cải tiến không ngừng nghỉ và đem đến trải nghiệm học tập tuyệt vời nhất dành cho bạn.
+            </p>
+        </div>
+
+        <!-- Dải Review chạy ngang -->
+        <div class="h-review-marquee">
+            <!-- Lớp phủ mờ 2 bên (Fade Effect) -->
+            <div class="fade-overlay left"></div>
+            <div class="fade-overlay right"></div>
+
+            <!-- Track chứa các thẻ -->
+            <div class="h-marquee-track">
+
+                <!-- Card 1: Lê Thị Hương -->
+                <div class="h-card">
+                    <div class="h-card-header">
+                        <img src="https://plus.unsplash.com/premium_photo-1682095820464-dbebd2ecb7f0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDh8fHxlbnwwfHx8fHw%3D" alt="Avatar">
+                        <h4>Lê Thị Hương</h4>
+                    </div>
+                        <div class="h-card-body">
+                        Trước đây học Toán trên lớp đông nên mình ngại hỏi bài. Học trên Ulearn được giải thích từng bước, mình hiểu nhanh hơn hẳn.
+                    </div>
+                </div>
+
+            <!-- Card 2: Đỗ Thị Hảo -->
+            <div class="h-card">
+                <div class="h-card-header">
+                    <img src="https://images.unsplash.com/photo-1631284440040-84da41b55d01?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Avatar">
+                    <h4>Đỗ Thị Hảo</h4>
+                </div>
+                <div class="h-card-body">
+                    Học Lý mình hay bị sợ bài tập vận dụng. Lên Ulearn có mô phỏng video minh họa nên dễ hình dung hơn nhiều.
+                </div>
+            </div>
+
+            <!-- Card 3: Đỗ Đình Vũ -->
+            <div class="h-card">
+                <div class="h-card-header">
+                    <img src="https://images.unsplash.com/photo-1697502270534-1754794846fe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQzfHx8ZW58MHx8fHx8" alt="Avatar">
+                    <h4>Phạm Gia Hân</h4>
+                </div>
+                <div class="h-card-body">
+                    Nhờ hệ thống nhắc lại kiến thức, mình nhớ Sinh lâu hơn và làm bài không bị nhầm lẫn nữa.
+                </div>
+            </div>
+
+                <!-- Card 4: Đinh Trọng Nghĩa -->
+                <div class="h-card">
+                    <div class="h-card-header">
+                        <img src="https://images.unsplash.com/photo-1682867266257-d0c560f6d6f0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzfHx8ZW58MHx8fHx8" alt="Avatar">
+                        <h4>Nguyễn Khánh Linh</h4>
+                    </div>
+                    <div class="h-card-body">
+                        Em thi khối A nên chọn học online ở đây vì giúp em xây dựng lộ trình học rõ ràng, kiến thức cô đọng, ngắn gọn, giúp tiết kiệm thời gian.
+                    </div>
+                </div>
+
+                <!-- LẶP LẠI CÁC THẺ (Để chạy vô tận) -->
+                <div class="h-card">
+                    <div class="h-card-header">
+                        <img src="https://images.unsplash.com/photo-1665485653302-036636d2064a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8" alt="Avatar">
+                        <h4>Lê Thị Hương</h4>
+                    </div>
+                    <div class="h-card-body">
+                        Em đang học Toán thấy hiệu quả nên thử thêm cả Lý, Hóa để rèn thêm môn thi khối A. Học xong thấy thích vì được luyện tập bài đa dạng.
+                    </div>
+                </div>
+                <div class="h-card">
+                    <div class="h-card-header">
+                        <img src="https://plus.unsplash.com/premium_photo-1682095820464-dbebd2ecb7f0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDh8fHxlbnwwfHx8fHw%3D" alt="Avatar">
+                        <h4>Trần Mỹ Linh</h4>
+                    </div>
+                    <div class="h-card-body">
+                        Em đạt điểm 9.5 môn Toán nhờ Ulearn phân loại dạng bài, dạy chi tiết từng phần và có nhiều đề thi để ôn tập.
+                    </div>
+                </div>
+                <div class="h-card">
+                    <div class="h-card-header">
+                        <img src="https://www.istockphoto.com/photo/portrait-of-young-tourist-with-backpack-in-the-city-gm1221363425-357978975?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_bottom&utm_content=https%3A%2F%2Funsplash.com%2Ffr%2Fs%2Fphotos%2F%25E1%25BA%25A3nh-nam-thanh-ni%25C3%25AAn-Vi%25E1%25BB%2587t-Nam&utm_term=%E1%BA%A3nh+nam+thanh+ni%C3%AAn+Vi%E1%BB%87t+Nam%3A%3A%3A%3A6b5298d3-3127-4977-8dae-42413c1cbcd5" alt="Avatar">
+                        <h4>Đỗ Đình Vũ</h4>
+                    </div>
+                    <div class="h-card-body">
+                        Lộ trình học Hóa chi tiết từng ngày xen kẽ thí nghiệm giúp em nhớ bài kĩ hơn và đạt điểm 10 Hóa trong kỳ thi THPT.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEACHERS SLIDER SECTION -->
+    <section class="teachers-section">
+        <div class="container-slider">
+            <!-- Header -->
+            <div class="teachers-header">
+                <h2>Được đồng hành bởi những giáo viên <br> uy tín hàng đầu Việt Nam</h2>
+            </div>
+
+            <!-- Wrapper chứa nút bấm và danh sách -->
+            <div class="slider-wrapper">
+
+                <!-- Nút Prev -->
+                <button class="slide-btn prev-btn" onclick="slide('left')">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- Khung chứa danh sách (Có thanh cuộn ẩn) -->
+                <div class="teacher-list" id="teacherList">
+
+                    <!-- Card 1 -->
+                    <div class="teacher-card">
+                        <div class="t-avatar">
+                            <img src="/assets/img/Anh-mau-ao-dai-tuyet-dep-533x800.jpg" alt="Teacher">
+                        </div>
+                        <div class="t-info">
+                            <h4>Cô Minh Ngọc</h4>
+                            <p class="subject">TS Hóa</p>
+                            <span class="tag">10 năm KN</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="teacher-card">
+                        <div class="t-avatar">
+                            <img src="/assets/img/1-1600416396-1-width650height977.jpg" alt="Teacher">
+                        </div>
+                        <div class="t-info">
+                            <h4>Cô Trần Kim Ngân</h4>
+                            <p class="subject">Thạc sĩ Toán</p>
+                            <span class="tag">GV Giỏi</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="teacher-card">
+                        <div class="t-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Teacher">
+                        </div>
+                        <div class="t-info">
+                            <h4>Thầy Leesin</h4>
+                            <p class="subject">Luyện thi Tiếng Anh</p>
+                            <span class="tag">IELTS 8.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="teacher-card">
+                        <div class="t-avatar">
+                            <img src="https://images.unsplash.com/photo-1707741015015-e25a5796c20a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Teacher">
+                        </div>
+                        <div class="t-info">
+                            <h4>Cô Trần Minh Anh</h4>
+                            <p class="subject">Ngữ Văn</p>
+                            <span class="tag">Tác giả SGK</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="teacher-card">
+                        <div class="t-avatar">
+                            <img src="https://images.unsplash.com/photo-1611035763377-10d575030f91?q=80&w=1497&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Teacher">
+                        </div>
+                        <div class="t-info">
+                            <h4>Thầy Ngô Xuân Bách</h4>
+                            <p class="subject">Vật lý</p>
+                            <span class="tag">GV trường chuyên</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="teacher-card">
+                        <div class="t-avatar">
+                            <img src="https://images.unsplash.com/photo-1695821528361-9599dc115354?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Teacher">
+                        </div>
+                        <div class="t-info">
+                            <h4>Cô Phạm Thu Hà</h4>
+                            <p class="subject">Hóa Học 12</p>
+                            <span class="tag">Thạc sĩ Hóa</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="teacher-card">
+                        <div class="t-avatar">
+                            <img src="https://images.unsplash.com/photo-1620093898240-c0b26ab078d3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Teacher">
+                        </div>
+                        <div class="t-info">
+                            <h4>Thầy Lê Huy Hùng</h4>
+                            <p class="subject">Sinh học</p>
+                            <span class="tag">Luyện thi Top 1</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Nút Next -->
+                <button class="slide-btn next-btn" onclick="slide('right')">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    <script>
+    // Hàm xử lý trượt
+        function slide(direction) {
+            const container = document.getElementById('teacherList');
+            const scrollAmount = 300; // Khoảng cách trượt (px) mỗi lần bấm (~ chiều rộng thẻ)
+
+            if (direction === 'left') {
+                container.scrollLeft -= scrollAmount;
+            } else {
+                container.scrollLeft += scrollAmount;
+            }
+        }
+    </script>
+    </section>
+
+<!-- CONSULTATION FORM SECTION -->
+<section class="consultation-section">
+    <div class="form-container">
+        <!-- Header của Form -->
+        <div class="form-header">
+            <h2>Bạn còn câu hỏi khác?</h2>
+            <p>Hãy để lại thông tin, Ulearn sẽ liên hệ và hỗ trợ xử lý mọi vướng mắc của bạn</p>
+        </div>
+
+        <!-- Form điền thông tin -->
+        <form class="consult-form">
+            <!-- Hàng 1: Họ và tên -->
+            <div class="form-group">
+                <label>Họ và tên (*)</label>
+                <input type="text" placeholder="Nhập họ và tên của bạn">
+            </div>
+
+            <!-- Hàng 2: Số điện thoại (Có mã vùng) -->
+            <div class="form-group">
+                <label>Số điện thoại (*)</label>
+                <div class="phone-input-group">
+                    <div class="country-code">
+                        <span>+84</span>
+                        <i class="fa-solid fa-caret-down"></i>
+                    </div>
+                    <input type="text" placeholder="Nhập số điện thoại của bạn">
+                </div>
+            </div>
+
+            <!-- Hàng 3: Năm sinh & Email (Chia đôi) -->
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label>Năm sinh (*)</label>
+                    <input type="text" placeholder="Nhập năm sinh">
+                </div>
+                <div class="form-group half-width">
+                    <label>Email (*)</label>
+                    <input type="email" placeholder="Nhập địa chỉ email của bạn">
+                </div>
+            </div>
+
+            <!-- Hàng 4: Bạn là -->
+            <div class="form-group">
+                <label>Bạn là</label>
+                <div class="custom-select">
+                    <select>
+                        <option value="" disabled selected>Lựa chọn</option>
+                        <option value="hocsinh">Học sinh</option>
+                        <option value="sinhvien">Sinh viên</option>
+                        <option value="nguoilam">Người đi làm</option>
+                        <option value="phuhuynh">Phụ huynh</option>
+                    </select>
+                    <i class="fa-solid fa-caret-down select-icon"></i>
+                </div>
+            </div>
+
+            <!-- Hàng 5: Khóa học quan tâm -->
+            <div class="form-group">
+                <label>Khóa học bạn quan tâm (*)</label>
+                    <div class="custom-select">
+                    <select>
+                        <option value="" disabled selected>Lựa chọn</option>
+                        <option value="Toán học">Toán học</option>
+                        <option value="Vật lý">Vật lý</option>
+                        <option value="Hóa học">Hóa học</option>
+                        <option value="Sinh học">Sinh học</option>
+                    </select>
+                    <i class="fa-solid fa-caret-down select-icon"></i>
+                </div>
+                </div>
+
+            <!-- Hàng 6: Nội dung -->
+            <div class="form-group">
+                <label>Nội dung</label>
+                <textarea rows="4" placeholder="Bạn có câu hỏi gì?&#10;• Hãy cho Ulearn biết trình độ hiện tại&#10;• Mục tiêu mong muốn"></textarea>
+                </div>
+
+            <!-- Footer Form: Disclaimer + Button -->
+            <div class="form-footer">
+                <p class="disclaimer">
+                    Bằng việc gửi đăng ký nhận tư vấn, bạn đã đồng ý với Chính sách bảo mật thông tin của Ulearn.
+                </p>
+                <button type="submit" class="btn-submit">
+                    Gửi câu hỏi <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <!-- Hàng trên: 4 Cột thông tin -->
+        <div class="footer-top">
+
+            <!-- Cột 1: Thông tin liên hệ -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-shapes"></i> Ulearn
+                </div>
+                <p class="company-desc">
+                    Nền tảng học luyện thi thông minh hàng đầu Việt Nam. Áp dụng AI giúp cá nhân hóa lộ trình học tập cho hàng triệu học sinh.
+                </p>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>75 Nguyễn Xiển, Thanh Xuân, Hà Nội</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>0375 168 918 (Hotline)</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>support@ulearn.edu.vn</span>
+                    </li>
+                </ul>
+                </div>
+
+            <!-- Cột 2: Về Ulearn (Menu) -->
+            <div class="footer-col">
+                <h3>Về Ulearn</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Giới thiệu chung</a></li>
+                    <li><a href="#">Đội ngũ giáo viên</a></li>
+                    <li><a href="#">Tuyển dụng nhân tài</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 3: Khóa học (Menu) -->
+            <div class="footer-col">
+                <h3>Chương trình học</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Luyện thi THPT Quốc Gia</a></li>
+                    <li><a href="#">Luyện thi Khối 10</a></li>
+                    <li><a href="#">Luyện thi Khối 11</a></li>
+                    <li><a href="#">Luyện thi Khối 12</a></li>
+                    <li><a href="#">Test trình độ miễn phí</a></li>
+                </ul>
+                </div>
+
+            <!-- Cột 4: Kết nối & Mạng xã hội -->
+            <div class="footer-col">
+                <h3>Kết nối với chúng tôi</h3>
+                <p class="social-text">Theo dõi Ulearn để nhận tài liệu học tập miễn phí hàng ngày:</p>
+
+                    <div class="social-icons">
+                    <a href="#" class="social-btn fb" title="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-btn insta" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-btn yt" title="Youtube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="#" class="social-btn email" title="Gửi Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+
+                <!-- Chứng nhận (Giả lập) -->
+                <div class="certification">
+                    <img src="/assets/img/image.png" alt="Đã thông báo bộ công thương" width="220">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Hàng dưới: Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Công ty Công nghệ Giáo dục Ulearn. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // 1. Lấy dữ liệu từ bộ nhớ trình duyệt
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const userName = localStorage.getItem('userName');
+        const userRole = localStorage.getItem('userRole');
+        const userAvatar = localStorage.getItem('userAvatar');
+
+        const guestPanel = document.getElementById('guest-panel');
+        const userPanel = document.getElementById('user-panel');
+        
+        // 2. Kiểm tra: Đã đăng nhập chưa?
+        if (isLoggedIn === 'true') {
+            // -- TRƯỜNG HỢP ĐÃ ĐĂNG NHẬP --
+            
+            // Ẩn nút Login/Register
+            guestPanel.style.display = 'none';
+            // Hiện Avatar User
+            userPanel.style.display = 'flex';
+            
+            // Cập nhật Tên và Ảnh
+            document.getElementById('display-name').textContent = userName || "Học viên";
+            document.getElementById('display-avatar').src = userAvatar || "https://i.pravatar.cc/150?img=12";
+
+            // Cập nhật Link Dashboard dựa theo quyền
+            const dashLink = document.getElementById('dashboard-link');
+            
+            // --- SỬA ĐOẠN NÀY ---
+            if (userRole === 'admin') {
+                // Nếu là Admin -> Link về trang Admin
+                dashLink.href = 'admin-users.html'; // Hoặc admin-dashboard.html
+                dashLink.innerHTML = '<i class="fa-solid fa-user-shield"></i> Trang Quản Trị';
+            } 
+            else if (userRole === 'teacher') {
+                // Nếu là Teacher -> Link về trang Teacher
+                dashLink.href = 'teacher-create-course.html'; // Hoặc teacher-create-course.html
+                dashLink.innerHTML = '<i class="fa-solid fa-chalkboard-user"></i> Trang Giáo Viên';
+            } 
+            else {
+                // Nếu là Học viên -> Link về Dashboard học viên
+                dashLink.href = 'learns.html'; // Hoặc dashboard.html
+                dashLink.innerHTML = '<i class="fa-solid fa-book-open"></i> Bảng điều khiển';
+            }
+
+        } else {
+            // -- TRƯỜNG HỢP CHƯA ĐĂNG NHẬP --
+            guestPanel.style.display = 'flex';
+            userPanel.style.display = 'none';
+        }
+    });
+
+    // Hàm bật tắt menu con
+    function toggleDropdown() {
+        const menu = document.getElementById('user-dropdown');
+        if (menu.style.display === 'block') {
+            menu.style.display = 'none';
+        } else {
+            menu.style.display = 'block';
+        }
+    }
+
+    // Hàm Đăng xuất
+    function logout() {
+        localStorage.clear(); // Xóa sạch bộ nhớ
+        window.location.reload(); // Tải lại trang để về giao diện khách
+    }
+
+    // Click ra ngoài thì đóng menu
+    window.onclick = function(event) {
+        if (!event.target.closest('.user-profile')) {
+            document.getElementById('user-dropdown').style.display = 'none';
+        }
+    }
+</script>
+
+
+
+
+</body>
+</html>

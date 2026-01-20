@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Giáo Viên - Ulearn</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0065F2;
+            --primary-light: #EFF6FF;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --bg-body: #F3F4F6;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --green: #10B981;
+            --red: #EF4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Be Vietnam Pro', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px; background: var(--white); border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; padding: 20px; z-index: 10;
+        }
+        .logo {
+            font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 40px;
+            display: flex; align-items: center; gap: 8px; text-decoration: none;
+        }
+        .menu-list { display: flex; flex-direction: column; gap: 5px; }
+        .menu-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 15px; cursor: pointer;
+            color: var(--text-gray); font-weight: 600; border-radius: 8px; transition: 0.2s;
+        }
+        .menu-item:hover { background-color: var(--bg-body); color: var(--text-dark); }
+        
+        /* Active State */
+        .menu-item.active { background-color: var(--primary-light); color: var(--primary); }
+        
+        .menu-item i { width: 24px; text-align: center; font-size: 1.1rem; }
+
+        /* MAIN CONTENT */
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+        .top-header {
+            height: 70px; background: var(--white); border-bottom: 1px solid var(--border);
+            display: flex; justify-content: flex-end; align-items: center; padding: 0 30px;
+        }
+        .teacher-profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .t-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+
+        .workspace { flex: 1; overflow-y: auto; padding: 30px; }
+        
+        /* Chuyển View Logic */
+        .view-section { display: none; animation: fadeIn 0.3s ease; }
+        .view-section.active { display: block; }
+
+        /* --- STYLES CHO CÁC VIEW --- */
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .page-title { font-size: 1.8rem; font-weight: 800; }
+        .btn-primary {
+            background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px;
+            font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
+        }
+
+        /* 1. View: Khóa học */
+        .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .course-card {
+            background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden;
+            transition: 0.3s; display: flex; flex-direction: column;
+        }
+        .course-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .c-thumb { height: 160px; width: 100%; object-fit: cover; }
+        .c-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+        .c-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 44px; }
+        .c-stats { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-gray); margin-bottom: 15px; }
+        .c-actions { display: flex; gap: 10px; margin-top: auto; }
+        .btn-edit { flex: 1; padding: 8px; border: 1px solid var(--border); background: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .btn-edit:hover { border-color: var(--primary); color: var(--primary); background: #F0F9FF; }
+
+        /* 2. View: Học viên */
+        .student-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+        .student-table th { text-align: left; padding: 15px; background: #F9FAFB; font-weight: 700; color: var(--text-dark); }
+        .student-table td { padding: 15px; border-bottom: 1px solid #eee; vertical-align: middle; }
+        .s-info { display: flex; align-items: center; gap: 10px; }
+        .s-avatar { width: 35px; height: 35px; border-radius: 50%; }
+        .progress-bar { width: 100px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--green); }
+
+        /* 3. View: Tạo/Sửa khóa học (Form) */
+        .form-card { background: var(--white); padding: 25px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 8px; }
+        .form-input, .form-textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+        .chapter-list { margin-top: 15px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .chapter-item { padding: 10px 15px; background: #F9FAFB; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .course-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo"><i class="fa-solid fa-shapes"></i> Ulearn</a>
+        
+        <div class="menu-list">
+            <div class="menu-item active" id="menu-courses" onclick="switchTab('courses', this)">
+                <i class="fa-solid fa-book-open"></i> Quản lý khóa học
+            </div>
+            <div class="menu-item" id="menu-create" onclick="switchTab('create', this)">
+                <i class="fa-solid fa-plus-circle"></i> Tạo khóa học mới
+            </div>
+            <div class="menu-item" id="menu-qa" onclick="switchTab('qa', this)">
+                <i class="fa-solid fa-comment-dots"></i> Hỏi đáp
+            </div>
+            <div class="menu-item" onclick="logout()" style="margin-top: 20px; color: var(--red);">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="teacher-profile">
+                <div style="text-align: right;">
+                    <span style="display:block; font-weight:700; font-size:0.9rem;">Thầy Nguyễn Văn A</span>
+                    <span style="font-size:0.8rem; color:#6B7280;">Giáo viên Toán</span>
+                </div>
+                <img src="https://i.pravatar.cc/150?img=11" class="t-avatar">
+            </div>
+        </header>
+
+        <div class="workspace">
+
+            <!-- 1. VIEW: DANH SÁCH KHÓA HỌC -->
+            <div id="view-courses" class="view-section active">
+                <div class="page-header">
+                    <h1 class="page-title">Khóa học của tôi</h1>
+                    <button class="btn-primary" onclick="switchTab('create')"><i class="fa-solid fa-plus"></i> Tạo mới</button>
+                </div>
+                <div class="course-grid">
+                    <!-- Card 1 -->
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400" class="c-thumb">
+                        <div class="c-body">
+                            <h3 class="c-title">Toán 12: Chuyên đề Hàm số & Đồ thị</h3>
+                            <div class="c-stats">
+                                <span><i class="fa-solid fa-users"></i> 1,250 HV</span>
+                                <span style="color:#10B981"><i class="fa-solid fa-circle-check"></i> Active</span>
+                            </div>
+                            <div class="c-actions">
+                                <a href="chinh_suaKH.html" class="btn-edit">
+                                    <i class="fa-solid fa-pen"></i> Sửa
+                                </a>
+                                <!-- Nút Báo cáo: Chuyển sang Tab Học viên -->
+                                <button class="btn-edit" onclick="viewCourseReport('Toán 12: Chuyên đề Hàm số')">
+                                    <i class="fa-solid fa-chart-simple"></i> Báo cáo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400" class="c-thumb">
+                        <div class="c-body">
+                            <h3 class="c-title">Luyện đề Toán THPTQG 2025</h3>
+                            <div class="c-stats">
+                                <span><i class="fa-solid fa-users"></i> 0 HV</span>
+                                <span style="color:#F59E0B"><i class="fa-solid fa-clock"></i> Chờ duyệt</span>
+                            </div>
+                            <div class="c-actions">
+                                <button class="btn-edit"><i class="fa-solid fa-pen"></i> Sửa</button>
+                                <button class="btn-edit" onclick="viewCourseReport('Luyện đề Toán 2025')">
+                                    <i class="fa-solid fa-chart-simple"></i> Báo cáo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. VIEW: TẠO / SỬA KHÓA HỌC -->
+            <div id="view-create" class="view-section">
+                <div class="page-header">
+                    <h1 class="page-title" id="form-title">Tạo khóa học mới</h1>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn-edit" onclick="switchTab('courses')">Hủy</button>
+                        <button class="btn-primary">Lưu khóa học</button>
+                    </div>
+                </div>
+                
+                <div style="display:grid; grid-template-columns: 2fr 1fr; gap:30px;">
+                    <!-- Cột trái -->
+                    <div>
+                        <div class="form-card">
+                            <h3 style="margin-bottom:15px;">Thông tin cơ bản</h3>
+                            <div style="margin-bottom:15px;">
+                                <label class="form-label">Tên khóa học</label>
+                                <input type="text" class="form-input" placeholder="Ví dụ: Toán 12...">
+                            </div>
+                            <div>
+                                <label class="form-label">Mô tả</label>
+                                <textarea class="form-textarea" rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-card">
+                            <h3 style="margin-bottom:15px;">Chương trình học</h3>
+                            <button style="width:100%; padding:10px; border:1px dashed #0065F2; background:#EFF6FF; color:#0065F2; border-radius:6px; cursor:pointer;">+ Thêm chương mới</button>
+                            <div class="chapter-list">
+                                <div class="chapter-item">
+                                    <span>Chương 1: Giới thiệu</span>
+                                    <i class="fa-solid fa-pen" style="color:#999; cursor:pointer;"></i>
+                                </div>
+                                <div class="chapter-item">
+                                    <span>Chương 2: Kiến thức cơ bản</span>
+                                    <i class="fa-solid fa-pen" style="color:#999; cursor:pointer;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Cột phải -->
+                    <div>
+                        <div class="form-card">
+                            <label class="form-label">Ảnh bìa</label>
+                            <div style="height:150px; background:#F3F4F6; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#999; cursor:pointer; border:1px dashed #ccc;">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Tải ảnh lên
+                            </div>
+                        </div>
+                        <div class="form-card">
+                            <label class="form-label">Giá bán (đ)</label>
+                            <input type="text" class="form-input" placeholder="499,000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. VIEW: QUẢN LÝ HỌC VIÊN -->
+            <div id="view-students" class="view-section">
+                <div class="page-header">
+                    <!-- ID để thay đổi tiêu đề -->
+                    <h1 class="page-title" id="student-page-title">Danh sách học viên</h1>
+                    
+                    <!-- ID để thay đổi bộ lọc -->
+                    <select id="course-filter" style="padding:8px; border-radius:6px; border:1px solid #ddd;">
+                        <option value="all">Tất cả khóa học</option>
+                        <option value="Toán 12: Chuyên đề Hàm số">Toán 12: Chuyên đề Hàm số</option>
+                        <option value="Luyện đề Toán 2025">Luyện đề Toán 2025</option>
+                    </select>
+                </div>
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Học viên</th>
+                            <th>Khóa học tham gia</th>
+                            <th>Ngày tham gia</th>
+                            <th>Tiến độ</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="s-info">
+                                    <img src="https://i.pravatar.cc/150?img=12" class="s-avatar">
+                                    <div><b>Nguyễn Văn Anh</b><br><span style="font-size:0.8rem; color:#666">hv@gmail.com</span></div>
+                                </div>
+                            </td>
+                            <td>Toán 12: Hàm số & Đồ thị</td>
+                            <td>20/10/2023</td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+                                    <span style="font-size:0.8rem">45%</span>
+                                </div>
+                            </td>
+                            <td><i class="fa-regular fa-envelope" style="cursor:pointer; color:#666;"></i></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="s-info">
+                                    <img src="https://i.pravatar.cc/150?img=32" class="s-avatar">
+                                    <div><b>Phạm Thị Duyên</b></div>
+                                </div>
+                            </td>
+                            <td>Toán 12: Hàm số & Đồ thị</td>
+                            <td>22/10/2023</td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+                                    <span style="font-size:0.8rem">10%</span>
+                                </div>
+                            </td>
+                            <td><i class="fa-regular fa-envelope" style="cursor:pointer; color:#666;"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 4. VIEW: HỎI ĐÁP -->
+            <div id="view-qa" class="view-section">
+                <h1 class="page-title">Hỏi đáp của học viên</h1>
+                <p style="color:#666; margin-top:20px;">Chưa có câu hỏi nào mới.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        // Hàm chuyển View chính
+        function switchTab(viewName, element) {
+            // 1. Ẩn tất cả view
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            // 2. Hiện view được chọn
+            document.getElementById('view-' + viewName).classList.add('active');
+
+            // 3. Xử lý Active Menu bên trái
+            // Nếu bấm từ Sidebar (có truyền 'element')
+            if(element) {
+                document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+                element.classList.add('active');
+            } else {
+                // Nếu gọi hàm từ code (không có element), tự tìm menu tương ứng để active
+                document.querySelectorAll('.menu-item').forEach(m => {
+                    m.classList.remove('active');
+                    if(m.getAttribute('onclick').includes(viewName)) {
+                        m.classList.add('active');
+                    }
+                });
+            }
+
+            // 4. Reset tiêu đề trang Học viên nếu bấm trực tiếp vào menu Sidebar
+            if(viewName === 'students' && element) {
+                document.getElementById('student-page-title').innerHTML = "Danh sách học viên";
+                document.getElementById('course-filter').value = "all";
+            }
+
+            // 5. Reset form title nếu bấm tạo mới
+            if(viewName === 'create') {
+                document.getElementById('form-title').innerText = "Tạo khóa học mới";
+            }
+        }
+
+        // Chức năng Sửa khóa học (Chuyển sang form và đổi tên)
+        function editCourse(courseName) {
+            switchTab('create'); 
+            document.getElementById('form-title').innerText = "Chỉnh sửa: " + courseName;
+        }
+
+        // Chức năng Xem Báo Cáo (Chuyển sang tab Học viên và lọc)
+        function viewCourseReport(courseName) {
+            // Chuyển view
+            switchTab('students');
+            
+            // Đổi tiêu đề
+            const title = document.getElementById('student-page-title');
+            title.innerHTML = `Báo cáo: <span style="color:#0065F2">${courseName}</span>`;
+            
+            // Chọn filter tương ứng (Giả lập)
+            const select = document.getElementById('course-filter');
+            // Logic đơn giản để chọn đúng option (nếu có value khớp)
+            for(let i=0; i<select.options.length; i++){
+                if(select.options[i].value.includes(courseName)) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        function logout() {
+            if(confirm("Bạn muốn đăng xuất?")) {
+                localStorage.clear();
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập / Đăng ký - Ulearn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="/assets/css/style_login.css">
+
+    <!-- CSS BỔ SUNG CHO NÚT CHUYỂN ĐỔI -->
+</head>
+<body>
+
+    <div class="auth-container">
+        <!-- Nút quay về trang chủ -->
+        <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Trang chủ</a>
+
+        <div class="auth-box">
+            <!-- Tabs chuyển đổi -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Đăng nhập</button>
+                <button class="tab-btn" onclick="switchTab('register')">Đăng ký</button>
+            </div>
+
+            <!-- FORM ĐĂNG NHẬP -->
+            <!-- Đã thêm onsubmit để xử lý JS -->
+            <form id="login-form" class="auth-form active" onsubmit="handleLoginEvent(event)">
+                <div class="form-group">
+                    <label>Email hoặc số điện thoại</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+                        <!-- Thêm ID để JS lấy dữ liệu chính xác -->
+                        <input type="text" id="login-email" class="form-input" placeholder="Nhập SĐT/ email của bạn" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <!-- Thêm ID để JS lấy dữ liệu chính xác -->
+                        <input type="password" id="login-password" class="form-input" placeholder="Nhập mật khẩu" required>
+                    </div>
+                </div>
+
+                <div class="form-utils">
+                    <label class="remember-me">
+                        <input type="checkbox"> Ghi nhớ đăng nhập
+                    </label>
+                    <a href="#" class="forgot-pass">Quên mật khẩu?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">Đăng nhập ngay</button>
+
+                <div class="auth-switch-text">
+                    Bạn chưa có tài khoản? 
+                    <a onclick="switchTab('register')">Đăng ký ngay</a>
+                </div>
+            </form>
+
+            <!-- FORM ĐĂNG KÝ -->
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" class="form-input" placeholder="Ví dụ: Nguyễn Văn A">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" class="form-input" placeholder="Nhập email của bạn">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" class="form-input" placeholder="Nhập số điện thoại">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" class="form-input" placeholder="Tạo mật khẩu">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Tạo tài khoản miễn phí</button>
+
+                <div class="auth-switch-text">
+                    Bạn đã có tài khoản?
+                    <a onclick="switchTab('login')">Đăng nhập ngay</a>
+                </div>
+            </form>
+
+            <!-- Social Login -->
+            <div class="social-login">
+                <div class="divider"><span>Hoặc tiếp tục với</span></div>
+                <div class="social-btns">
+                    <div class="social-btn google-icon" title="Google">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <div class="social-btn facebook-icon" title="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/login.js"></script>
+    <style>
+
+:root {
+    --primary-blue: #0065F2;
+    --blue-hover: #0054c7;
+    --text-dark: #1F2937;
+    --text-gray: #6B7280;
+    --bg-light: #F3F8FF;
+}
+
+.auth-switch-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: #6B7280;
+}
+
+.auth-switch-text a {
+    color: #0065F2;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.auth-switch-text a:hover {
+    text-decoration: underline;
+    color: #004ebd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+
+.auth-container {
+    flex: 1;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+    overflow-y: auto;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #eee;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-gray);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.tab-btn.active {
+    color: var(--primary-blue);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-blue);
+    border-radius: 3px 3px 0 0;
+}
+
+/* Form Inputs */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-gray);
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 15px 14px 45px; /* padding-left lớn để né icon */
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(0, 101, 242, 0.1);
+}
+
+/* Nút Submit */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-blue);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: var(--blue-hover);
+}
+/* Tiện ích (Quên mật khẩu / Ghi nhớ) */
+.form-utils {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--text-gray);
+}
+
+.forgot-pass {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Social Login */
+.social-login {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.divider {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; width: 100%; height: 1px;
+    background: #eee;
+}
+
+.divider span {
+    background: #fff;
+    padding: 0 10px;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+}
+
+.social-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.social-btn:hover {
+    background-color: #f9f9f9;
+    transform: translateY(-2px);
+}
+
+.google-icon { color: #DB4437; }
+.facebook-icon { color: #4267B2; }
+
+/* Ẩn/Hiện Form */
+.auth-form {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Back home link */
+.back-home {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-decoration: none;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+}
+.back-home:hover { color: var(--primary-blue); }
+
+/* Responsive Mobile */
+@media (max-width: 900px) {
+    body { flex-direction: column; overflow-y: auto; }
+    .auth-banner { display: none; } /* Ẩn banner trên mobile cho gọn */
+    .auth-container { flex: 1; padding: 20px; min-height: 100vh; }
+}
+    </style>
+
+</body>
+</html>

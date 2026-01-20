@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ulearn</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. BIẾN MÀU SẮC --- */
+        :root {
+            --primary: #0065F2;
+            --primary-light: #EFF6FF;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --bg-body: #F9FAFB;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --green-bg: #DCFCE7; --green-text: #166534;
+            --red-bg: #FEE2E2; --red-text: #991B1B;
+            --yellow-bg: #FEF3C7; --yellow-text: #B45309;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Be Vietnam Pro', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 2. SIDEBAR --- */
+        .sidebar {
+            width: 260px; background: var(--white); border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; padding-top: 20px; z-index: 10;
+        }
+        .logo {
+            font-size: 24px; font-weight: 800; color: var(--primary); padding: 0 24px; margin-bottom: 30px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .menu-list { display: flex; flex-direction: column; gap: 4px; }
+        .menu-item {
+            display: flex; align-items: center; gap: 15px; padding: 14px 24px; cursor: pointer;
+            color: var(--text-gray); font-weight: 600; font-size: 0.95rem; transition: 0.2s; border-left: 4px solid transparent;
+        }
+        .menu-item:hover { background-color: var(--bg-body); color: var(--text-dark); }
+        .menu-item.active { background-color: var(--primary-light); color: var(--primary); border-left-color: var(--primary); }
+        .menu-item i { width: 20px; text-align: center; font-size: 1.1rem; }
+
+        /* --- 3. MAIN CONTENT --- */
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+        /* Top Header */
+        .top-header {
+            height: 70px; background: var(--white); border-bottom: 1px solid var(--border);
+            display: flex; justify-content: flex-end; align-items: center; padding: 0 30px;
+        }
+        .admin-profile { display: flex; align-items: center; gap: 12px; }
+        .admin-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+
+        /* Content Body */
+        .content-body { flex: 1; padding: 30px; overflow-y: auto; background-color: #F3F4F6; }
+        
+        /* Chuyển View Logic */
+        .view-section { display: none; animation: fadeIn 0.3s ease; }
+        .view-section.active { display: block; }
+
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .page-title { font-size: 1.8rem; font-weight: 800; color: var(--text-dark); }
+        .btn-add {
+            background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px;
+            font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s;
+        }
+        .btn-add:hover { background: #0054c7; }
+
+        /* TABLE STYLES (Dùng chung cho User và Course) */
+        .table-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+        .custom-table { width: 100%; border-collapse: collapse; }
+        .custom-table th {
+            text-align: left; padding: 18px 24px; background-color: #F9FAFB;
+            color: var(--text-dark); font-weight: 700; font-size: 0.9rem; border-bottom: 1px solid #E5E7EB;
+        }
+        .custom-table td { padding: 18px 24px; border-bottom: 1px solid #E5E7EB; vertical-align: middle; }
+        .custom-table tr:hover { background-color: #F8FAFC; }
+
+        /* Info Cell */
+        .info-cell { display: flex; align-items: center; gap: 12px; }
+        .info-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; } /* User Avatar */
+        .course-img { width: 80px; height: 50px; border-radius: 6px; object-fit: cover; } /* Course Thumb */
+        
+        .info-text h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+        .info-text p { font-size: 0.8rem; color: var(--text-gray); }
+
+        /* Status Badge */
+        .badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+        .badge-green { background: var(--green-bg); color: var(--green-text); }
+        .badge-red { background: var(--red-bg); color: var(--red-text); }
+        .badge-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+
+        /* Actions */
+        .action-btn { cursor: pointer; border: none; background: none; color: var(--text-gray); font-size: 1rem; margin-left: 10px; transition: 0.2s; }
+        .action-btn:hover { color: var(--primary); }
+        .action-btn.delete:hover { color: #DC2626; }
+
+        /* --- FORM SETTINGS (Giống learns.html) --- */
+        .settings-card {
+            background: var(--white); border-radius: 16px; padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02); border: 1px solid var(--border); max-width: 800px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-dark); }
+        .form-input {
+            width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; outline: none; transition: 0.3s;
+        }
+        .form-input:focus { border-color: var(--primary); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo"><i class="fa-solid fa-shapes"></i> Ulearn</a>
+        
+        <div class="menu-list">
+            <!-- Menu Item có onclick để chuyển Tab -->
+            <div class="menu-item active" onclick="switchTab('users', this)">
+                <i class="fa-solid fa-users"></i> Quản lý người dùng
+            </div>
+            <div class="menu-item" onclick="switchTab('courses', this)">
+                <i class="fa-solid fa-book-open"></i> Quản lý khóa học
+            </div>
+            <div class="menu-item" onclick="switchTab('settings', this)">
+                <i class="fa-solid fa-gear"></i> Cài đặt hệ thống
+            </div>
+            <div class="menu-item" onclick="logout()" style="margin-top: 20px; color: #EF4444;">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        
+        <!-- HEADER -->
+        <header class="top-header">
+            <div class="admin-profile">
+                <span style="font-weight: 600;">Admin</span>
+                <img src="https://i.pravatar.cc/150?img=3" class="admin-avatar">
+            </div>
+        </header>
+
+        <!-- CONTENT BODY -->
+        <div class="content-body">
+
+            <!-- 1. VIEW QUẢN LÝ NGƯỜI DÙNG -->
+            <div id="view-users" class="view-section active">
+                <div class="page-header">
+                    <h1 class="page-title">Danh sách người dùng</h1>
+                    <button class="btn-add"><i class="fa-solid fa-plus"></i> Thêm User</button>
+                </div>
+                <div class="table-card">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Thông tin</th>
+                                <th>Vai trò</th>
+                                <th>Email</th>
+                                <th>Trạng thái</th>
+                                <th style="text-align: right;">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <!-- 1. Học viên (Active) -->
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="info-cell">
+                                    <img src="https://i.pravatar.cc/150?img=11" class="info-img">
+                                    <div class="info-text"><h4>Nguyễn Văn Anh</h4><p>ID: #STU001</p></div>
+                                </div>
+                            </td>
+                            <td>Học viên<br><span style="color:#6B7280; font-size:0.8rem">nguyenvananh@gmail.com</span></td>
+                            <td><a href="#" style="color:var(--primary); font-weight:600;">Xem hồ sơ</a></td>
+                            <td><span class="badge badge-green">Đã xác thực</span></td>
+                            <td style="text-align: right;">
+                                <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <!-- 2. Giáo viên (Active) -->
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="info-cell">
+                                    <img src="https://i.pravatar.cc/150?img=5" class="info-img">
+                                    <div class="info-text"><h4>Cô Mai Phương</h4><p>ID: #TEA002</p></div>
+                                </div>
+                            </td>
+                            <td><b>Giáo viên (Tiếng Anh)</b><br><span style="color:#6B7280; font-size:0.8rem">maiphuong@ulearn.vn</span></td>
+                            <td><a href="#" style="color:var(--primary); font-weight:600;">Xem hồ sơ</a></td>
+                            <td><span class="badge badge-green">Đã xác thực</span></td>
+                            <td style="text-align: right;">
+                                <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <!-- 3. Học viên (Locked/Banned) -->
+                        <tr style="background-color: #FEF2F2;">
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="info-cell">
+                                    <img src="https://i.pravatar.cc/150?img=3" class="info-img">
+                                    <div class="info-text"><h4>Lê Văn Dũng</h4><p>ID: #STU009</p></div>
+                                </div>
+                            </td>
+                            <td>Học viên<br><span style="color:#6B7280; font-size:0.8rem">levandung@gmail.com</span></td>
+                            <td><a href="#" style="color:var(--primary); font-weight:600;">Xem hồ sơ</a></td>
+                            <td><span class="badge badge-red"><i class="fa-solid fa-lock"></i> Đã khóa</span></td>
+                            <td style="text-align: right;">
+                                <button class="action-btn"><i class="fa-solid fa-unlock"></i></button>
+                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <!-- 4. Giáo viên mới (Pending) -->
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="info-cell">
+                                    <img src="https://i.pravatar.cc/150?img=60" class="info-img">
+                                    <div class="info-text"><h4>Thầy Tuấn Anh</h4><p>ID: #TEA008</p></div>
+                                </div>
+                            </td>
+                            <td><b>Giáo viên (Toán)</b><br><span style="color:#6B7280; font-size:0.8rem">tuananh@ulearn.com</span></td>
+                            <td><a href="#" style="color:var(--primary); font-weight:600;">Xem hồ sơ</a></td>
+                            <td><span class="badge badge-green">Đã xác thực</span></td>
+                            <td style="text-align: right;">
+                                <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <!-- 5. Học viên mới (Active) -->
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="info-cell">
+                                    <img src="https://i.pravatar.cc/150?img=32" class="info-img">
+                                    <div class="info-text"><h4>Phạm Thị Duyên</h4><p>ID: #STU015</p></div>
+                                </div>
+                            </td>
+                            <td>Học viên<br><span style="color:#6B7280; font-size:0.8rem">duyenpham@gmail.com</span></td>
+                            <td><a href="#" style="color:var(--primary); font-weight:600;">Xem hồ sơ</a></td>
+                            <td><span class="badge badge-green">Đã xác thực</span></td>
+                            <td style="text-align: right;">
+                                <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. VIEW QUẢN LÝ KHÓA HỌC (MỚI) -->
+            <div id="view-courses" class="view-section">
+                <div class="page-header">
+                    <h1 class="page-title">Danh sách khóa học</h1>
+                    <button class="btn-add"><i class="fa-solid fa-plus"></i> Duyệt nhanh</button>
+                </div>
+                <div class="table-card">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Khóa học</th>
+                                <th>Giảng viên</th>
+                                <th>Giá bán</th>
+                                <th>Trạng thái</th>
+                                <th style="text-align: right;">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="info-cell">
+                                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=100" class="course-img">
+                                        <div class="info-text"><h4>Toán 12: Hàm số</h4><p>Toán Học</p></div>
+                                    </div>
+                                </td>
+                                <td>Thầy Tuấn Anh</td>
+                                <td style="color:var(--primary); font-weight:700;">499,000 đ</td>
+                                <td><span class="badge badge-green">Đang hoạt động</span></td>
+                                <td style="text-align: right;">
+                                    <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-ban"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="info-cell">
+                                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=100" class="course-img">
+                                        <div class="info-text"><h4>Luyện thi IELTS Speaking</h4><p>Tiếng Anh</p></div>
+                                    </div>
+                                </td>
+                                <td>Cô Mai Phương</td>
+                                <td style="color:var(--primary); font-weight:700;">1,200,000 đ</td>
+                                <td><span class="badge badge-yellow">Chờ duyệt</span></td>
+                                <td style="text-align: right;">
+                                    <button class="action-btn" style="color:var(--green);" title="Duyệt"><i class="fa-solid fa-check"></i></button>
+                                    <button class="action-btn delete" title="Từ chối"><i class="fa-solid fa-xmark"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. VIEW CÀI ĐẶT HỆ THỐNG (Giống Learns Profile) -->
+            <div id="view-settings" class="view-section">
+                <h1 class="page-title" style="margin-bottom: 20px;">Cài đặt hệ thống</h1>
+                
+                <div class="settings-card">
+                    <h3 style="margin-bottom: 20px;">Thông tin Website</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tên Website</label>
+                        <input type="text" class="form-input" value="Ulearn - Nền tảng học tập thông minh">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Email liên hệ</label>
+                            <input type="email" class="form-input" value="contact@ulearn.vn">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Hotline</label>
+                            <input type="text" class="form-input" value="1900 1080">
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px; margin-bottom: 20px;">Cấu hình SEO</h3>
+                    <div class="form-group">
+                        <label class="form-label">Mô tả (Meta Description)</label>
+                        <textarea class="form-input" style="height: 100px; resize: none;">Hệ thống học trực tuyến hàng đầu Việt Nam...</textarea>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 20px;">
+                        <button class="btn-add" style="display: inline-flex;">Lưu thay đổi</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT CHUYỂN TAB -->
+    <script>
+        function switchTab(viewName, element) {
+            // 1. Ẩn tất cả view
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(v => v.classList.remove('active'));
+
+            // 2. Bỏ active menu cũ
+            const menus = document.querySelectorAll('.menu-item');
+            menus.forEach(m => m.classList.remove('active'));
+
+            // 3. Hiện view mới
+            document.getElementById('view-' + viewName).classList.add('active');
+            
+            // 4. Active menu vừa bấm
+            element.classList.add('active');
+        }
+
+        function logout() {
+            if(confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+                localStorage.clear();
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán khóa học - Ulearn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CẤU HÌNH MÀU SẮC --- */
+        :root {
+            --primary-blue: #0065F2;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --bg-body: #F3F4F6;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --green-success: #10B981;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Be Vietnam Pro', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-dark); }
+
+        /* HEADER ĐƠN GIẢN (DISTRACTION-FREE) */
+        header {
+            background: var(--white); padding: 15px 40px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary-blue); display: flex; align-items: center; gap: 5px; text-decoration: none; }
+        .secure-badge { color: var(--green-success); font-weight: 600; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+
+        /* MAIN LAYOUT */
+        .checkout-container {
+            max-width: 1100px; margin: 40px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 40px;
+        }
+
+        /* --- CỘT TRÁI: THÔNG TIN --- */
+        .section-box { background: var(--white); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .step-num { width: 28px; height: 28px; background: var(--primary-blue); color: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 0.9rem; }
+
+        /* Form nhập liệu */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .full-width { grid-column: span 2; }
+        
+        .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+        .form-input {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .form-input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(0, 101, 242, 0.1); }
+
+        /* Phương thức thanh toán */
+        .payment-methods { display: flex; flex-direction: column; gap: 15px; }
+        
+        .method-item {
+            border: 1px solid var(--border); border-radius: 10px; padding: 15px;
+            display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s;
+        }
+        .method-item:hover { background: #F9FAFB; }
+        .method-item.active { border-color: var(--primary-blue); background: #EFF6FF; }
+        
+        .radio-circle {
+            width: 20px; height: 20px; border: 2px solid #9CA3AF; border-radius: 50%; position: relative;
+        }
+        .method-item.active .radio-circle { border-color: var(--primary-blue); }
+        .method-item.active .radio-circle::after {
+            content: ""; width: 10px; height: 10px; background: var(--primary-blue); border-radius: 50%;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .method-icon { width: 40px; }
+        .method-name { font-weight: 600; flex: 1; }
+
+        /* Khu vực hiển thị chi tiết thanh toán (QR Code) */
+        .payment-details {
+            margin-top: 20px; padding: 20px; background: #F8FAFC; border-radius: 10px; border: 1px dashed var(--border);
+            text-align: center; display: none; /* Mặc định ẩn */
+        }
+        .payment-details.show { display: block; animation: fadeIn 0.5s; }
+
+        .qr-box { max-width: 200px; margin: 0 auto 15px; border: 1px solid #ddd; padding: 10px; background: #fff; border-radius: 8px; }
+        .qr-box img { width: 100%; display: block; }
+        .bank-info { font-size: 0.95rem; line-height: 1.6; }
+        .bank-info strong { color: var(--primary-blue); font-size: 1.1rem; }
+        
+        .copy-btn {
+            background: #E5E7EB; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; margin-left: 5px;
+        }
+        .copy-btn:hover { background: #d1d5db; }
+
+        /* --- CỘT PHẢI: TÓM TẮT ĐƠN HÀNG --- */
+        .summary-card { background: var(--white); border-radius: 12px; padding: 25px; position: sticky; top: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        
+        .order-item { display: flex; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .item-thumb { width: 80px; height: 60px; object-fit: cover; border-radius: 6px; }
+        .item-info h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
+        .item-price { font-weight: 700; color: var(--primary-blue); }
+
+        .price-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.95rem; color: var(--text-gray); }
+        .total-row { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); font-size: 1.2rem; font-weight: 800; color: var(--text-dark); }
+
+        .coupon-box { display: flex; gap: 10px; margin: 20px 0; }
+        .coupon-input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 6px; outline: none; }
+        .btn-apply { background: var(--text-dark); color: #fff; border: none; padding: 0 15px; border-radius: 6px; cursor: pointer; }
+
+        .btn-checkout {
+            width: 100%; padding: 16px; background: var(--primary-blue); color: var(--white);
+            border: none; border-radius: 8px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: 0.3s;
+        }
+        .btn-checkout:hover { background: #0054c7; box-shadow: 0 5px 15px rgba(0, 101, 242, 0.3); }
+
+        .security-note { text-align: center; font-size: 0.8rem; color: var(--text-gray); margin-top: 15px; display: flex; justify-content: center; gap: 5px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .checkout-container { grid-template-columns: 1fr; }
+            .summary-card { order: -1; margin-bottom: 20px; } /* Đẩy tóm tắt lên đầu trên mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER: Minimal -->
+    <header>
+        <a href="index.html" class="logo"><i class="fa-solid fa-shapes"></i> Ulearn</a>
+        <div class="secure-badge"><i class="fa-solid fa-shield-halved"></i> Thanh toán an toàn 100%</div>
+    </header>
+
+    <div class="checkout-container">
+        
+        <!-- CỘT TRÁI: NHẬP LIỆU -->
+        <div class="checkout-left">
+            
+            <!-- Bước 1: Thông tin -->
+            <div class="section-box">
+                <div class="section-title"><div class="step-num">1</div> Thông tin cá nhân</div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Họ và tên</label>
+                        <input type="text" class="form-input" placeholder="Nguyễn Văn Anh" value="Nguyễn Văn Anh">
+                    </div>
+                    <div class="form-group">
+                        <label>Email (Nhận tài khoản)</label>
+                        <input type="email" class="form-input" value="nguyenvananh@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="text" class="form-input" value="0987654321">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bước 2: Phương thức thanh toán -->
+            <div class="section-box">
+                <div class="section-title"><div class="step-num">2</div> Chọn phương thức thanh toán</div>
+                
+                <div class="payment-methods">
+                    
+                    <!-- Method 1: QR Code (Default) -->
+                    <div class="method-item active" onclick="selectMethod('qr')">
+                        <div class="radio-circle"></div>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3523/3523938.png" class="method-icon">
+                        <div class="method-name">Chuyển khoản Ngân hàng (VietQR)</div>
+                    </div>
+
+                    <!-- Nội dung chi tiết QR (Hiện khi chọn) -->
+                    <div id="detail-qr" class="payment-details show">
+                        <p style="margin-bottom:10px;">Vui lòng mở App Ngân hàng và quét mã bên dưới:</p>
+                        <div class="qr-box">
+                            <!-- Link tạo QR ảo của VietQR -->
+                            <img src="https://img.vietqr.io/image/MB-0000123456789-compact2.png?amount=499000&addInfo=ULEARN 123456&accountName=ULEARN EDUCATION" alt="QR Code">
+                        </div>
+                        <div class="bank-info">
+                            <div>Ngân hàng: <b>MB Bank (Quân Đội)</b></div>
+                            <div>Số tài khoản: <b>0000 1234 56789</b> <button class="copy-btn"><i class="fa-regular fa-copy"></i></button></div>
+                            <div>Chủ tài khoản: <b>ULEARN EDUCATION</b></div>
+                            <div>Nội dung: <b>ULEARN 123456</b> <button class="copy-btn"><i class="fa-regular fa-copy"></i></button></div>
+                        </div>
+                        <div style="margin-top: 15px; color: #DC2626; font-size: 0.9rem;">
+                            <i class="fa-solid fa-circle-exclamation"></i> Hệ thống sẽ tự động kích hoạt khóa học sau 1-3 phút khi nhận được tiền.
+                        </div>
+                    </div>
+
+                    <!-- Method 2: Momo -->
+                    <div class="method-item" onclick="selectMethod('momo')">
+                        <div class="radio-circle"></div>
+                        <img src="https://cdn.tgdd.vn/2020/03/GameApp/Untitled-2-200x200.jpg" class="method-icon" style="border-radius: 4px;">
+                        <div class="method-name">Ví điện tử Momo</div>
+                    </div>
+                    <div id="detail-momo" class="payment-details">
+                        <p>Bạn sẽ được chuyển hướng sang ứng dụng Momo để thanh toán.</p>
+                    </div>
+
+                    <!-- Method 3: Visa -->
+                    <div class="method-item" onclick="selectMethod('visa')">
+                        <div class="radio-circle"></div>
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" class="method-icon">
+                        <div class="method-name">Thẻ quốc tế (Visa/Mastercard)</div>
+                    </div>
+                    <div id="detail-visa" class="payment-details">
+                        <div class="form-group">
+                            <label>Số thẻ</label>
+                            <input type="text" class="form-input" placeholder="0000 0000 0000 0000">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Ngày hết hạn</label>
+                                <input type="text" class="form-input" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label>CVC/CVV</label>
+                                <input type="text" class="form-input" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CỘT PHẢI: TÓM TẮT -->
+        <div class="checkout-right">
+            <div class="summary-card">
+                <h3>Tóm tắt đơn hàng</h3>
+                <div style="margin-top: 20px;"></div>
+                
+                <!-- Sản phẩm -->
+                <div class="order-item">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="item-thumb">
+                    <div class="item-info">
+                        <h4>Toán 12: Chinh phục điểm 9+ chuyên đề Hàm số & Đồ thị</h4>
+                        <div class="item-price">499,000 đ</div>
+                    </div>
+                </div>
+
+                <!-- Mã giảm giá -->
+                <div class="coupon-box">
+                    <input type="text" class="coupon-input" placeholder="Nhập mã giảm giá">
+                    <button class="btn-apply">Áp dụng</button>
+                </div>
+
+                <!-- Tính tiền -->
+                <div class="price-row">
+                    <span>Tạm tính</span>
+                    <span>499,000 đ</span>
+                </div>
+                <div class="price-row">
+                    <span>Giảm giá</span>
+                    <span>0 đ</span>
+                </div>
+                <div class="total-row">
+                    <span>Tổng thanh toán</span>
+                    <span style="color: #0065F2;">499,000 đ</span>
+                </div>
+
+                <!-- Nút thanh toán -->
+                <button class="btn-checkout" onclick="processPayment()">Thanh toán ngay</button>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-lock"></i> Thông tin của bạn được bảo mật tuyệt đối
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Xử lý chọn phương thức thanh toán
+        function selectMethod(method) {
+            // 1. Reset active class ở các nút chọn
+            const items = document.querySelectorAll('.method-item');
+            items.forEach(item => item.classList.remove('active'));
+
+            // 2. Ẩn tất cả chi tiết
+            const details = document.querySelectorAll('.payment-details');
+            details.forEach(detail => detail.classList.remove('show'));
+
+            // 3. Active cái được chọn (Dựa vào event click, ở đây làm thủ công để demo dễ hiểu)
+            // Trong thực tế dùng event.currentTarget
+            
+            // Tìm thẻ cha của onclick và active nó
+            const clickedItem = event.currentTarget;
+            clickedItem.classList.add('active');
+
+            // Hiện chi tiết tương ứng
+            document.getElementById(`detail-${method}`).classList.add('show');
+        }
+
+        // Giả lập thanh toán
+        function processPayment() {
+            const btn = document.querySelector('.btn-checkout');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý...';
+            btn.style.opacity = 0.7;
+            
+            setTimeout(() => {
+                alert("Thanh toán thành công! Bạn sẽ được chuyển đến trang khóa học.");
+                window.location.href = "learns.html"; // Quay lại học
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>

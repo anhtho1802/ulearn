@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vào học: Toán 12 - Ulearn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE STYLES --- */
+        :root {
+            --primary: #0065F2;
+            --primary-dark: #0054c7;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --bg-body: #F9FAFB;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --header-bg: #1F2937; /* Header tối màu */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Be Vietnam Pro', sans-serif; }
+        body { background-color: var(--white); color: var(--text-dark); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 2. LEARNING HEADER --- */
+        .learn-header {
+            height: 60px; background: var(--header-bg); color: var(--white);
+            display: flex; justify-content: space-between; align-items: center; padding: 0 20px; flex-shrink: 0;
+            z-index: 50; position: relative;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .btn-back { 
+            color: #D1D5DB; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; transition: 0.2s; 
+            padding: 8px 12px; border-radius: 6px; cursor: pointer;
+        }
+        .btn-back:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+        
+        .lesson-title { 
+            border-left: 1px solid #4B5563; padding-left: 20px; font-weight: 700; font-size: 1rem;
+            display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+
+        /* --- 3. USER DROPDOWN (Góc phải) --- */
+        .user-wrapper { position: relative; }
+        
+        .user-avatar { 
+            width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--primary); 
+            object-fit: cover; cursor: pointer; transition: 0.2s;
+        }
+        .user-avatar:hover { box-shadow: 0 0 0 3px rgba(0,101,242,0.3); }
+
+        .user-dropdown {
+            display: none; position: absolute; top: 50px; right: 0; width: 240px;
+            background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid #eee; z-index: 1000; padding: 8px 0;
+            animation: fadeIn 0.2s ease;
+        }
+        .user-dropdown.show { display: block; }
+
+        .u-info-row { padding: 10px 20px; display: flex; flex-direction: column; border-bottom: 1px solid #f3f4f6; }
+        .u-info-row b { color: var(--text-dark); font-size: 0.95rem; }
+        .u-info-row span { color: var(--text-gray); font-size: 0.85rem; }
+
+        .u-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+            color: var(--text-dark); font-size: 0.9rem; font-weight: 500; transition: 0.2s;
+        }
+        .u-item:hover { background-color: #F3F4F6; color: var(--primary); }
+        .u-item i { width: 20px; text-align: center; color: #9CA3AF; }
+        .u-item:hover i { color: var(--primary); }
+        .u-item.logout { color: #EF4444; }
+        .u-item.logout i { color: #EF4444; }
+        .u-item.logout:hover { background-color: #FEF2F2; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- 4. MAIN LAYOUT --- */
+        .learn-container { display: flex; flex: 1; overflow: hidden; }
+
+        /* CỘT TRÁI: VIDEO & NỘI DUNG */
+        .col-content { 
+            flex: 1; display: flex; flex-direction: column; overflow-y: auto; 
+            position: relative; scroll-behavior: smooth;
+        }
+        
+        .video-wrapper {
+            width: 100%; aspect-ratio: 16/9; background: #000; position: relative; flex-shrink: 0;
+        }
+        .video-wrapper iframe { width: 100%; height: 100%; border: none; }
+
+        /* Thanh điều hướng */
+        .nav-bar {
+            background: #F9FAFB; border-bottom: 1px solid var(--border); padding: 12px 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+        }
+        .nav-btn {
+            background: var(--white); border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px;
+            font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--text-gray); transition: 0.2s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .nav-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .nav-btn.next { background: var(--primary); color: var(--white); border-color: var(--primary); }
+        .nav-btn.next:hover { background: var(--primary-dark); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Tabs Content */
+        .content-tabs { 
+            display: flex; padding: 0 30px; border-bottom: 1px solid var(--border); 
+            background: var(--white); position: sticky; top: 0; z-index: 10;
+        }
+        .tab-btn {
+            padding: 15px 20px; border: none; background: none; font-weight: 600; color: var(--text-gray);
+            cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; font-size: 0.95rem;
+        }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+        /* Nội dung Text (Đã sửa lỗi hiển thị) */
+        .tab-body { padding: 30px; max-width: 900px; padding-bottom: 60px; /* Thêm padding đáy */ }
+        
+        .lesson-desc h1 { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-dark); line-height: 1.3; }
+        
+        /* CSS cho đoạn văn bản hiển thị đầy đủ */
+        .lesson-desc p { 
+            line-height: 1.8; 
+            color: #374151; 
+            margin-bottom: 20px; 
+            font-size: 1rem;
+            white-space: normal; /* Đảm bảo xuống dòng */
+            overflow-wrap: break-word; /* Ngắt từ nếu quá dài */
+        }
+
+        .resource-link {
+            display: inline-flex; align-items: center; gap: 10px; padding: 10px 15px;
+            background: #EFF6FF; color: var(--primary); font-weight: 600; border-radius: 8px;
+            text-decoration: none; border: 1px solid #BFDBFE; transition: 0.2s; font-size: 0.9rem;
+        }
+
+        /* Q&A Styles */
+        .qa-box { display: flex; gap: 15px; margin-bottom: 30px; }
+        .qa-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid #ddd; }
+        .input-wrap { flex: 1; }
+        .qa-textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; outline: none; resize: none; font-family: inherit; height: 80px; }
+        .btn-post { margin-top: 8px; background: var(--primary); color: #fff; border: none; padding: 8px 20px; border-radius: 6px; float: right; cursor: pointer; font-weight: 600; }
+
+        /* CỘT PHẢI: DANH SÁCH BÀI HỌC */
+        .col-playlist {
+            width: 380px; background: var(--white); border-left: 1px solid var(--border);
+            display: flex; flex-direction: column; flex-shrink: 0;
+        }
+        .playlist-header { padding: 20px; border-bottom: 1px solid var(--border); }
+        .playlist-header h3 { font-size: 1rem; margin-bottom: 5px; }
+        .playlist-header p { font-size: 0.8rem; color: var(--text-gray); }
+
+        .chapter-title {
+            padding: 15px 20px; background: #F9FAFB; cursor: pointer; font-weight: 700; font-size: 0.95rem;
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee;
+        }
+        .lesson-item {
+            padding: 12px 20px; display: flex; gap: 12px; cursor: pointer; transition: 0.2s;
+            border-left: 3px solid transparent; border-bottom: 1px solid #f9f9f9;
+        }
+        .lesson-item:hover { background: #F3F4F6; }
+        .lesson-item.active { background: #E0F2FE; border-left-color: var(--primary); }
+        .lesson-item.active .l-title { color: var(--primary); font-weight: 700; }
+        .status-icon { margin-top: 3px; font-size: 1rem; width: 20px; text-align: center; color: var(--text-gray); }
+        .lesson-item.active .status-icon { color: var(--primary); }
+        .l-info { flex: 1; }
+        .l-title { font-size: 0.9rem; margin-bottom: 4px; line-height: 1.4; }
+        .l-meta { font-size: 0.75rem; color: var(--text-gray); display: flex; align-items: center; gap: 8px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .learn-container { flex-direction: column; overflow-y: auto; }
+            .col-playlist { width: 100%; height: auto; border-left: none; border-top: 1px solid var(--border); }
+            .video-wrapper { position: sticky; top: 0; z-index: 10; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header class="learn-header">
+        <div class="header-left">
+            <!-- Nút quay lại trỏ về Dashboard (learns.html) -->
+            <div class="btn-back" onclick="goBackToMyCourses()">
+                <i class="fa-solid fa-chevron-left"></i> Quay lại
+            </div>
+            <div class="lesson-title">Chương 1: Tính đơn điệu của hàm số</div>
+        </div>
+        
+        <div class="header-right">
+            <!-- USER DROPDOWN (Đã thêm) -->
+            <div class="user-wrapper">
+                <img id="header-avatar" src="" class="user-avatar" title="Tài khoản" onclick="toggleUserMenu()">
+                
+                <!-- Menu xổ xuống -->
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="u-info-row">
+                        <b id="quick-user-name">User Name</b>
+                        <span>Học viên</span>
+                    </div>
+                    
+                    <a href="#" class="u-item" onclick="goToDashboard('profile')">
+                        <i class="fa-solid fa-gear"></i> Cài đặt
+                    </a>
+                    <a href="#" class="u-item" onclick="goToDashboard('mycourses')">
+                        <i class="fa-solid fa-book-open"></i> Khóa học của tôi
+                    </a>
+                    
+                    <hr style="border:none; border-top:1px solid #f3f4f6; margin: 5px 0;">
+                    
+                    <a href="#" class="u-item logout" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. NỘI DUNG CHÍNH -->
+    <div class="learn-container">
+        
+        <!-- TRÁI: VIDEO PLAYER & NỘI DUNG -->
+        <div class="col-content">
+            <div class="video-wrapper">
+                <!-- Video Toán tự động chạy -->
+                <iframe src="https://www.youtube.com/embed/WUvTyaaNkzM?rel=0&autoplay=1" title="Lesson Video" allowfullscreen></iframe>
+            </div>
+
+            <div class="nav-bar">
+                <button class="nav-btn" disabled><i class="fa-solid fa-chevron-left"></i> Bài trước</button>
+                <button class="nav-btn next">Bài tiếp theo <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="content-tabs">
+                <button class="tab-btn active" onclick="openTab('overview', this)">Tổng quan</button>
+                <button class="tab-btn" onclick="openTab('qa', this)">Hỏi đáp</button>
+                <button class="tab-btn" onclick="openTab('notes', this)">Ghi chú</button>
+            </div>
+
+            <div class="tab-body" id="tab-content">
+                <!-- Nội dung Tab Tổng quan (Đảm bảo chữ hiện hết) -->
+                <div class="lesson-desc">
+                    <h1>Bài 1: Lý thuyết & Định nghĩa tính đơn điệu</h1>
+                    <p>
+                        Chào mừng các em đến với bài học đầu tiên của chương trình Toán 12. Trong bài này, chúng ta sẽ ôn tập lại khái niệm hàm số đồng biến, nghịch biến đã học ở lớp 10 và mở rộng cách xét tính đơn điệu bằng đạo hàm.
+                        Nội dung này rất quan trọng vì nó là nền tảng để giải quyết các bài toán về cực trị, giá trị lớn nhất nhỏ nhất và khảo sát đồ thị hàm số sau này.
+                    </p>
+                    <p>
+                        <strong>Mục tiêu bài học:</strong><br>
+                        1. Hiểu định nghĩa hàm số đồng biến, nghịch biến trên khoảng (a; b).<br>
+                        2. Nắm vững mối liên hệ giữa dấu của đạo hàm f'(x) và tính đơn điệu.<br>
+                        3. Biết cách lập bảng biến thiên cơ bản cho các hàm đa thức bậc 3, bậc 4 trùng phương và hàm phân thức hữu tỉ.
+                    </p>
+                    <a href="#" class="resource-link"><i class="fa-solid fa-file-pdf"></i> Tải tài liệu bài giảng (PDF)</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẢI: DANH SÁCH BÀI HỌC -->
+        <div class="col-playlist">
+            <div class="playlist-header">
+                <h3>Nội dung khóa học</h3>
+                <p>3 Chương • 45 Bài giảng</p>
+            </div>
+
+            <div style="flex:1; overflow-y: auto;">
+                <!-- Chương 1 -->
+                <div class="chapter-item">
+                    <div class="chapter-title" onclick="toggleChapter(this)">
+                        Chương 1: Tính đơn điệu <i class="fa-solid fa-chevron-up"></i>
+                    </div>
+                    <div class="lesson-list">
+                        <!-- Bài 1: Đang học -->
+                        <div class="lesson-item active">
+                            <div class="status-icon"><i class="fa-solid fa-circle-play"></i></div>
+                            <div class="l-info">
+                                <div class="l-title">1. Định nghĩa & Lý thuyết cơ bản</div>
+                                <div class="l-meta"><i class="fa-regular fa-clock"></i> 12:30</div>
+                            </div>
+                        </div>
+                        <!-- Bài 2: Mở -->
+                        <div class="lesson-item">
+                            <div class="status-icon"><i class="fa-regular fa-circle-play"></i></div>
+                            <div class="l-info">
+                                <div class="l-title">2. Quy tắc xét dấu đạo hàm</div>
+                                <div class="l-meta"><i class="fa-regular fa-clock"></i> 15:45</div>
+                            </div>
+                        </div>
+                        <!-- Bài 3: Mở -->
+                        <div class="lesson-item">
+                            <div class="status-icon"><i class="fa-regular fa-circle-play"></i></div>
+                            <div class="l-info">
+                                <div class="l-title">3. Bài tập vận dụng</div>
+                                <div class="l-meta">Video • 20:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chương 2 -->
+                <div class="chapter-item">
+                    <div class="chapter-title" onclick="toggleChapter(this)">
+                        Chương 2: Cực trị hàm số <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="lesson-list" style="display: none;">
+                        <div class="lesson-item">
+                            <div class="status-icon"><i class="fa-regular fa-circle-play"></i></div>
+                            <div class="l-info">
+                                <div class="l-title">4. Khái niệm cực trị</div>
+                                <div class="l-meta">Video • 12:30</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        // 1. Kiểm tra Đăng nhập & Load Avatar
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                alert("Vui lòng đăng nhập để vào học!");
+                window.location.href = "login.html";
+                return;
+            }
+
+            const name = localStorage.getItem('userName') || "Học Viên";
+            const avatar = localStorage.getItem('userAvatar') || "https://i.pravatar.cc/150?img=12";
+            
+            // Gán vào Header
+            document.getElementById('header-avatar').src = avatar;
+            document.getElementById('quick-user-name').textContent = name;
+        });
+
+        // 2. Chức năng Quay lại
+        function goBackToMyCourses() {
+            // Quay về trang learns.html (tab My Courses)
+            window.location.href = "learns.html"; 
+        }
+
+        // 3. Hàm đi đến Dashboard từ Menu
+        function goToDashboard(view) {
+            // Logic: Lưu view vào localStorage hoặc dùng hash url
+            // Ở đây đơn giản chuyển trang, trang kia tự xử lý view mặc định
+            window.location.href = "learns.html";
+        }
+
+        // 4. Toggle User Menu
+        function toggleUserMenu() {
+            document.getElementById('userDropdown').classList.toggle('show');
+        }
+        
+        window.onclick = function(e) {
+            if (!e.target.closest('.user-wrapper')) {
+                document.getElementById('userDropdown').classList.remove('show');
+            }
+        }
+
+        // 5. Logout
+        function logout() {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+
+        // 6. Chuyển Tab Nội Dung
+        function openTab(tabName, btn) {
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const contentDiv = document.getElementById('tab-content');
+            const currentAvatar = localStorage.getItem('userAvatar') || "https://i.pravatar.cc/150?img=12";
+
+            if(tabName === 'overview') {
+                // Nội dung text đầy đủ, không bị cắt
+                contentDiv.innerHTML = `
+                    <div class="lesson-desc">
+                        <h1>Bài 1: Lý thuyết & Định nghĩa tính đơn điệu</h1>
+                        <p>Chào mừng các em đến với bài học đầu tiên của chương trình Toán 12. Trong bài này, chúng ta sẽ ôn tập lại khái niệm hàm số đồng biến, nghịch biến đã học ở lớp 10 và mở rộng cách xét tính đơn điệu bằng đạo hàm.</p>
+                        <p><strong>Mục tiêu bài học:</strong><br>1. Hiểu định nghĩa hàm số đồng biến, nghịch biến.<br>2. Nắm vững mối liên hệ giữa dấu của đạo hàm và tính đơn điệu.<br>3. Biết cách lập bảng biến thiên.</p>
+                        <a href="#" class="resource-link"><i class="fa-solid fa-file-pdf"></i> Tải tài liệu bài giảng (PDF)</a>
+                    </div>`;
+            } 
+            else if (tabName === 'qa') {
+                contentDiv.innerHTML = `
+                    <div class="qa-box">
+                        <img src="${currentAvatar}" class="qa-avatar">
+                        <div class="input-wrap">
+                            <textarea class="qa-textarea" placeholder="Bạn có thắc mắc gì về bài học này?"></textarea>
+                            <button class="btn-post">Gửi câu hỏi</button>
+                        </div>
+                    </div>`;
+            } 
+            else {
+                contentDiv.innerHTML = `<textarea class="qa-textarea" style="height:200px" placeholder="Ghi chú bài học của bạn tại đây..."></textarea>`;
+            }
+        }
+
+        // 7. Accordion Playlist
+        function toggleChapter(header) {
+            const list = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            
+            if (list.style.display === 'none') {
+                list.style.display = 'block';
+                icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                list.style.display = 'none';
+                icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+    </script>
+
+</body>
+</html>

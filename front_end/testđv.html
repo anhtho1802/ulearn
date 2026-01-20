@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra Toán 12 - Ulearn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- THƯ VIỆN MATHJAX ĐỂ HIỂN THỊ CÔNG THỨC TOÁN -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* --- GIỮ NGUYÊN CSS CƠ BẢN TỪ FILE TRƯỚC --- */
+        :root {
+            --primary-blue: #0065F2;
+            --text-dark: #1F2937;
+            --bg-body: #F3F4F6;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Be Vietnam Pro', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-dark); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+
+        /* HEADER */
+        .test-header {
+            height: 60px; background: var(--white); border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; padding: 0 30px; flex-shrink: 0;
+        }
+        .test-title { font-weight: 700; font-size: 1.1rem; }
+        .btn-exit { color: #DC2626; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; text-decoration: none; }
+
+        /* CONTAINER */
+        .test-container { display: flex; flex: 1; height: calc(100vh - 60px); }
+
+        /* CỘT TRÁI */
+        .question-area { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+        
+        /* CARD CÂU HỎI */
+        .question-card { background: var(--white); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .q-number { font-size: 0.9rem; font-weight: 700; color: var(--text-dark); margin-bottom: 15px; display: flex; justify-content: space-between; }
+        
+        .q-content { font-size: 1.1rem; margin-bottom: 25px; line-height: 1.8; }
+        
+        /* CSS RIÊNG CHO ẢNH TOÁN HỌC */
+        .q-image {
+            max-width: 100%; height: auto; margin: 15px 0; border: 1px solid #eee; border-radius: 8px; display: block;
+        }
+
+        /* ĐÁP ÁN (Dạng lưới 2 cột cho Toán nhìn thoáng hơn) */
+        .answer-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        .answer-label {
+            display: flex; align-items: center; gap: 15px; padding: 15px 20px;
+            border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.2s;
+        }
+        .answer-label:hover { background-color: #F9FAFB; border-color: #d1d5db; }
+        .answer-input:checked + .answer-label { background-color: #EFF6FF; border-color: var(--primary-blue); color: var(--primary-blue); font-weight: 600; }
+        .answer-input { display: none; }
+        .radio-circle { width: 20px; height: 20px; border: 2px solid #9CA3AF; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;}
+        .answer-input:checked + .answer-label .radio-circle { border-color: var(--primary-blue); }
+        .answer-input:checked + .answer-label .radio-circle::after { content: ""; width: 10px; height: 10px; background: var(--primary-blue); border-radius: 50%; }
+
+        /* CỘT PHẢI */
+        .test-sidebar { width: 320px; background: var(--white); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+        .timer-box { padding: 20px; text-align: center; border-bottom: 1px solid var(--border); background: #EFF6FF; }
+        .countdown { font-size: 2rem; font-weight: 800; color: var(--primary-blue); font-variant-numeric: tabular-nums; }
+        .grid-wrapper { flex: 1; padding: 20px; overflow-y: auto; }
+        .question-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .q-dot { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600; color: #6B7280; cursor: pointer; }
+        .q-dot.active { border-color: var(--primary-blue); color: var(--primary-blue); }
+        .q-dot.done { background: var(--primary-blue); color: var(--white); border-color: var(--primary-blue); }
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--border); }
+        .btn-submit-exam { width: 100%; padding: 15px; background: var(--primary-blue); color: var(--white); border: none; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .test-container { flex-direction: column; }
+            .test-sidebar { width: 100%; height: auto; order: -1; }
+            .answer-group { grid-template-columns: 1fr; /* Mobile thì về 1 cột */ }
+            .grid-wrapper { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="test-header">
+        <div class="test-title">Đề thi thử đầu vào - Khảo sát chất lượng</div>
+        <a href="index.html" class="btn-exit" onclick="return confirm('Thoát bài thi?')"><i class="fa-solid fa-right-from-bracket"></i> Thoát</a>
+    </header>
+
+    <div class="test-container">
+        
+        <!-- CỘT TRÁI: CÂU HỎI TOÁN -->
+        <div class="question-area">
+            
+            <!-- Câu 1: Công thức Latex -->
+            <div class="question-card" id="q1">
+                <div class="q-number"><span>Câu 1</span> <span>1 điểm</span></div>
+                <div class="q-content">
+                    Cho hàm số \( f(x) \) có đạo hàm \( f'(x) = x(x-1)(x+2)^3 \). Số điểm cực trị của hàm số đã cho là:
+                </div>
+                <div class="answer-group">
+                    <div>
+                        <input type="radio" name="q1" id="q1-a" class="answer-input" onchange="markDone(1)">
+                        <label for="q1-a" class="answer-label"><div class="radio-circle"></div> <span>A. 1</span></label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q1" id="q1-b" class="answer-input" onchange="markDone(1)">
+                        <label for="q1-b" class="answer-label"><div class="radio-circle"></div> <span>B. 3</span></label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q1" id="q1-c" class="answer-input" onchange="markDone(1)">
+                        <label for="q1-c" class="answer-label"><div class="radio-circle"></div> <span>C. 2</span></label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q1" id="q1-d" class="answer-input" onchange="markDone(1)">
+                        <label for="q1-d" class="answer-label"><div class="radio-circle"></div> <span>D. 5</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 2: Tích phân (Latex phức tạp) -->
+            <div class="question-card" id="q2">
+                <div class="q-number"><span>Câu 2</span> <span>1 điểm</span></div>
+                <div class="q-content">
+                    Tính tích phân \( I = \int_{0}^{1} e^{2x} \,dx \).
+                </div>
+                <div class="answer-group">
+                    <div>
+                        <input type="radio" name="q2" id="q2-a" class="answer-input" onchange="markDone(2)">
+                        <label for="q2-a" class="answer-label">
+                            <div class="radio-circle"></div> 
+                            <span>A. \( I = e^2 - 1 \)</span>
+                        </label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q2" id="q2-b" class="answer-input" onchange="markDone(2)">
+                        <label for="q2-b" class="answer-label">
+                            <div class="radio-circle"></div> 
+                            <span>B. \( I = \frac{e^2 - 1}{2} \)</span>
+                        </label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q2" id="q2-c" class="answer-input" onchange="markDone(2)">
+                        <label for="q2-c" class="answer-label">
+                            <div class="radio-circle"></div> 
+                            <span>C. \( I = \frac{e^2}{2} \)</span>
+                        </label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q2" id="q2-d" class="answer-input" onchange="markDone(2)">
+                        <label for="q2-d" class="answer-label">
+                            <div class="radio-circle"></div> 
+                            <span>D. \( I = e - 1 \)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 3: Hình học (Có Ảnh) -->
+            <div class="question-card" id="q3">
+                <div class="q-number"><span>Câu 3</span> <span>1 điểm</span></div>
+                <div class="q-content">
+                    Cho khối chóp \(S.ABC\) có đáy là tam giác đều cạnh \(a\). Cạnh bên \(SA\) vuông góc với đáy và \(SA = a\sqrt{3}\). Thể tích khối chóp đã cho bằng:
+                    <!-- Chỗ để ảnh hình học -->
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Hinh chop" class="q-image">
+                </div>
+                <div class="answer-group">
+                    <div>
+                        <input type="radio" name="q3" id="q3-a" class="answer-input" onchange="markDone(3)">
+                        <label for="q3-a" class="answer-label"><div class="radio-circle"></div> <span>A. \( \frac{a^3}{4} \)</span></label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q3" id="q3-b" class="answer-input" onchange="markDone(3)">
+                        <label for="q3-b" class="answer-label"><div class="radio-circle"></div> <span>B. \( \frac{a^3 \sqrt{3}}{4} \)</span></label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q3" id="q3-c" class="answer-input" onchange="markDone(3)">
+                        <label for="q3-c" class="answer-label"><div class="radio-circle"></div> <span>C. \( \frac{3a^3}{4} \)</span></label>
+                    </div>
+                    <div>
+                        <input type="radio" name="q3" id="q3-d" class="answer-input" onchange="markDone(3)">
+                        <label for="q3-d" class="answer-label"><div class="radio-circle"></div> <span>D. \( \frac{a^3}{2} \)</span></label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CỘT PHẢI: SIDEBAR -->
+        <div class="test-sidebar">
+            <div class="timer-box">
+                <div style="font-size:0.85rem; color:#666; margin-bottom:5px;">Thời gian làm bài</div>
+                <div class="countdown" id="timer">20:00</div>
+            </div>
+
+            <div class="grid-wrapper">
+                <div style="font-weight:700; font-size:0.9rem; margin-bottom:15px;">Câu hỏi (10 câu)</div>
+                <div class="question-grid">
+                    <div class="q-dot active" onclick="scrollToQ('q1')" id="dot-1">1</div>
+                    <div class="q-dot" onclick="scrollToQ('q2')" id="dot-2">2</div>
+                    <div class="q-dot" onclick="scrollToQ('q3')" id="dot-3">3</div>
+                    <div class="q-dot">4</div>
+                    <div class="q-dot">5</div>
+                    <div class="q-dot">6</div>
+                    <div class="q-dot">7</div>
+                    <div class="q-dot">8</div>
+                    <div class="q-dot">9</div>
+                    <div class="q-dot">10</div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-submit-exam" onclick="alert('Nộp bài thành công!')">Nộp bài thi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JS đếm giờ và scroll y hệt file trước
+        let time = 20 * 60; 
+        const timerElement = document.getElementById('timer');
+
+        setInterval(() => {
+            const minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            timerElement.innerText = `${minutes}:${seconds}`;
+            time--;
+        }, 1000);
+
+        function markDone(id) {
+            document.getElementById(`dot-${id}`).classList.add('done');
+        }
+
+        function scrollToQ(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
